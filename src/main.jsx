@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/manrope'
 import './styles.css'
-import '@fontsource/anton/latin-400.css'
-import '@fontsource/caveat/latin-600.css'
+import '@fontsource-variable/newsreader/wght.css'
 import '@fontsource-variable/newsreader/wght-italic.css'
 import Cover from './Cover'
 import Rotation from './Rotation'
@@ -25,20 +24,28 @@ import portrait from '../websiteimg.png'
 import gallery from '../secondiwebimg.jpg'
 
 const sections = ['Research', 'Projects', 'Experience', 'About', 'Music', 'Documents']
-function Logo() {
+const clock = new Intl.DateTimeFormat('en-US', {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'America/New_York',
+})
+function HomeLink() {
+  const [time, setTime] = useState(() => clock.format())
+  useEffect(() => {
+    const timer = setInterval(() => setTime(clock.format()), 15000)
+    return () => clearInterval(timer)
+  }, [])
   return (
-    <a href="#home" aria-label="Jelani Beaugris home" className="logo">
-      <svg viewBox="0 0 80 56" width="72" aria-hidden="true">
+    <a href="#home" className="logo" aria-label={'Home. New Jersey, ' + time}>
+      <svg width="38" height="32" viewBox="0 -3 44 32" aria-hidden="true">
         <path
-          d="M12 18Q31 6 40 7C32 32 20 54 9 49S15 27 39 24M52 10L36 46M43 17C66 -6 87 6 51 25C81 16 66 43 36 46"
-          stroke="currentColor"
-          strokeWidth="4.8"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          fill="currentColor"
+          d="M1 14Q9 11 17 18Q22 9 35 9Q24 12 18 23Q10 15 1 14ZM23 4Q28 3 32 6Q37 1 43 2Q36 4 32 9Q28 5 23 4Z"
         />
-        <circle cx="72" cy="39" r="3.8" fill="var(--red)" />
       </svg>
+      <span>
+        New Jersey <time>{time}</time>
+      </span>
     </a>
   )
 }
@@ -56,6 +63,7 @@ function Socials() {
 }
 function Header() {
   const [open, toggle] = useState(false)
+  const [atTop, setAtTop] = useState(window.scrollY < 64)
   const [current, setCurrent] = useState('home')
   const menu = useRef()
   useEffect(() => {
@@ -74,6 +82,7 @@ function Header() {
   useEffect(() => {
     const anchors = [...document.querySelectorAll('main > section, footer')]
     function track() {
+      setAtTop(window.scrollY < 64)
       const active = anchors
         .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.32)
         .pop()
@@ -85,7 +94,7 @@ function Header() {
   }, [])
   return (
     <header
-      className="mast"
+      className={'mast ' + (atTop ? 'sky' : 'paper')}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           toggle(false)
@@ -97,7 +106,7 @@ function Header() {
       }}
     >
       <div className="wrap bar">
-        <Logo />
+        <HomeLink />
         <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
           {sections.map((s) => (
             <a
@@ -110,9 +119,8 @@ function Header() {
           ))}
         </nav>
         <div className="tools">
-          <Socials />
           <a className="contact" href="#contact">
-            Get in touch <Icon name="arrow" size={16} />
+            Contact <Icon name="arrow" size={16} />
           </a>
           <button
             className="burger"
@@ -132,34 +140,29 @@ function Header() {
 function Heading({ children }) {
   return <h2 className="heading">{children}</h2>
 }
-function Print({ item }) {
-  return (
-    <div className={'paper-print ' + item.id} aria-hidden="true">
-      <div>{item.type}</div>
-      <strong>{workTitles[item.id] || item.title}</strong>
-      <Artwork id={item.id} />
-      <small>{item.by}</small>
-    </div>
-  )
-}
 function Work({ items, id, children }) {
   const [current, show] = useState(items[0])
   return (
     <section id={id} className="wrap block work">
-      <Heading>{children}</Heading>
+      <div className="plate">
+        <Heading>{children}</Heading>
+        <a href={'#' + current.id} aria-label={'Open ' + current.title} className="print-stack">
+          <Artwork key={current.id} id={current.id} />
+          <span>
+            {workTitles[current.id] || current.title} <Icon name="arrow" size={16} />
+          </span>
+        </a>
+      </div>
       <div className="work-list">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <a
-            key={item.id}
             className="entry"
+            key={item.id}
             href={'#' + item.id}
             onFocus={() => show(item)}
             onMouseEnter={() => show(item)}
           >
-            <code>0{index + 1}</code>
-            <div className="mini">
-              <Print item={item} />
-            </div>
+            <Artwork id={item.id} />
             <div>
               <div className="eyebrow">{item.type}</div>
               <h3>{workTitles[item.id] || item.title}</h3>
@@ -169,13 +172,10 @@ function Work({ items, id, children }) {
                   : item.summary}
               </p>
             </div>
-            <Icon name="arrow" size={25} />
+            <Icon name="arrow" size={24} />
           </a>
         ))}
       </div>
-      <a className="print-stack" href={'#' + current.id} aria-label={'Open ' + current.title}>
-        <Print key={current.id} item={current} />
-      </a>
     </section>
   )
 }
@@ -273,6 +273,10 @@ function About() {
         />
         <div>
           <Heading>About me</Heading>
+          <p>
+            I’m Jelani, a computer science graduate from Rutgers University in New Brunswick, New
+            Jersey. I build software and study how AI agents make decisions.
+          </p>
           <p className="lead">
             I like finding the part of a problem a computer can check for itself.
           </p>
@@ -287,6 +291,7 @@ function About() {
             describe.
           </p>
           <div className="actions">
+            <Socials />
             <a href="#education">
               Education <Icon name="down" />
             </a>
@@ -356,7 +361,7 @@ function Footer() {
           {email} <Icon name="arrow" size={48} />
         </a>
         <div className="bar">
-          <Logo />
+          <HomeLink />
           <Socials />
           <a href="#home">Back to top ↑</a>
         </div>
@@ -405,7 +410,7 @@ function App() {
             const target = research.includes(study) ? 'research' : 'projects'
             history.replaceState(null, '', '#' + target)
             setHash('#' + target)
-            const trigger = document.querySelector('a[href="#' + study.id + '"]')
+            const trigger = document.querySelector('.entry[href="#' + study.id + '"]')
             trigger.focus({ preventScroll: true })
             if (
               trigger.getBoundingClientRect().top > innerHeight ||

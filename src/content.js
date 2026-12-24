@@ -253,17 +253,53 @@ export const skills = [
   ['Developer tools', 'Git, Linux, Jenkins, Bitbucket, Jira, Confluence, Claude Code, Codex, Kiro'],
 ]
 
+// Sleeve artwork and canonical album links from the Apple Music catalog.
 export const artists = [
-  ['Men I Trust', '#a7b993', '#172e26', 'sun'],
-  ['Vansire', '#a0c9d5', '#1c3466', 'sea'],
-  ['Playboi Carti', '#211e1c', '#ff4632', 'star'],
-  ['Destroy Lonely', '#b6aec6', '#30293b', 'orbit'],
-  ['Lil Uzi Vert', '#592788', '#f5b8d8', 'flower'],
-  ['Coldplay', '#13234b', '#f7cf72', 'constellation'],
-  ['Gorillaz', '#e9da91', '#242a22', 'grid'],
-  ['Frank Sinatra', '#274862', '#ecdec8', 'moon'],
-  ['Beethoven', '#cc3e28', '#f8e4bf', 'keys'],
-]
+  [
+    'Men I Trust',
+    'Oncle Jazz',
+    'oncle-jazz',
+    'https://music.apple.com/us/album/oncle-jazz/1473993015',
+  ],
+  [
+    'Vansire',
+    'Angel Youth',
+    'angel-youth',
+    'https://music.apple.com/us/album/angel-youth/1624142275',
+  ],
+  ['Playboi Carti', 'Die Lit', 'die-lit', 'https://music.apple.com/us/album/die-lit/1381553184'],
+  [
+    'Destroy Lonely',
+    'If Looks Could Kill',
+    'if-looks-could-kill',
+    'https://music.apple.com/us/album/if-looks-could-kill/1685923963',
+  ],
+  [
+    'Lil Uzi Vert',
+    'Luv Is Rage 2',
+    'luv-is-rage-2',
+    'https://music.apple.com/us/album/luv-is-rage-2/1274598012',
+  ],
+  [
+    'Coldplay',
+    'Parachutes',
+    'parachutes',
+    'https://music.apple.com/us/album/parachutes/1122782080',
+  ],
+  ['Gorillaz', 'Demon Days', 'demon-days', 'https://music.apple.com/us/album/demon-days/850571319'],
+  [
+    'Frank Sinatra',
+    'Come Fly With Me',
+    'come-fly-with-me',
+    'https://music.apple.com/us/album/come-fly-with-me-remastered/725832249',
+  ],
+  [
+    'Beethoven',
+    'Beethoven: Symphony No. 9',
+    'symphony-9',
+    'https://music.apple.com/us/album/beethoven-symphony-no-9/1440743071',
+  ],
+].map(([name, title, slug, url]) => ({ name, title, cover: './sleeves/' + slug + '.jpg', url }))
 
 export const workTitles = {
   routing: 'Which model should answer?',

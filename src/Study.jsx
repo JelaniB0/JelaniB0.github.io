@@ -3,110 +3,7 @@ import { paper, results, research, projects, workTitles } from './content'
 import Icon from './Icon'
 
 export function Artwork({ id }) {
-  const nodes = [
-    [80, 90],
-    [181, 90],
-    [254, 40],
-    [254, 90],
-    [254, 140],
-    [327, 90],
-  ]
-  return (
-    <svg
-      className={'art ' + id}
-      viewBox="0 0 400 180"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-    >
-      {id === 'routing' &&
-        Array.from({ length: 35 }, (_, i) => (
-          <path
-            key={i}
-            stroke={i % 7 === 0 ? '#ba202a' : undefined}
-            opacity=".8"
-            d={`M-5 ${44 + i * 3} C100 ${-140 + i * 11} 133 ${290 - i * 6} 210 ${77 + i} S300 ${55 + i * 7} 405 ${64 + i * 0.6}`}
-          />
-        ))}
-      {id === 'advising' && (
-        <>
-          {nodes.slice(2, 5).map(([x, y]) => (
-            <path
-              key={y}
-              d={`M80 90H181L${x} ${y} 327 90`}
-              strokeDasharray={y === 40 ? '' : '4 4'}
-              stroke={y === 40 ? '#b82229' : undefined}
-            />
-          ))}
-          {nodes.map(([x, y], i) => (
-            <g key={i} transform={`translate(${x} ${y})`}>
-              <circle r={i === 1 ? 30 : 16} fill="#f4f3ef" />
-              <circle
-                r={i === 1 ? 15 : 6}
-                fill={i === 1 || i === 2 ? '#ba202a' : 'currentColor'}
-                stroke="none"
-              />
-            </g>
-          ))}
-        </>
-      )}
-      {id === 'stance' &&
-        Array.from({ length: 63 }, (_, i) => (
-          <path
-            key={i}
-            strokeWidth="3.4"
-            stroke={i > 22 && i < 40 ? '#ba202a' : undefined}
-            d={`M${14 + 6 * i} 90v${-(Math.sin(i * 2) * 7 + 10 + Math.sin(i / 5) ** 2 * 48)}M${14 + 6 * i} 94v${Math.cos(i * 2) * 9 + 10 + Math.cos(i / 5) ** 2 * 40}`}
-          />
-        ))}
-      {id === 'discharge' && (
-        <>
-          <path strokeWidth="3" d="M0 90H115l15 -18 14 38 21 -76 25 116 17 -60H400" />
-          <path stroke="#ba202a" strokeWidth="12" d="M260 65v50m-25 -25h50" />
-        </>
-      )}
-      {id === 'chess' && (
-        <g transform="rotate(-15 200 90)">
-          {Array.from({ length: 72 }, (_, i) => (
-            <rect
-              key={i}
-              x={20 + (i % 12) * 30}
-              y={Math.floor(i / 12) * 30}
-              width="30"
-              height="30"
-              stroke="none"
-              fill={(i + Math.floor(i / 12)) % 2 ? '#d6d5cf' : 'none'}
-            />
-          ))}
-          <path d="M125 135H245V75H305" stroke="#ba202a" strokeWidth="3" />
-          <circle cx="125" cy="135" r="6" fill="#ba202a" />
-          <text x="280" y="82" fontSize="67" fill="currentColor" stroke="none">
-            ♞
-          </text>
-        </g>
-      )}
-      {id === 'trending' &&
-        Array.from({ length: 23 }, (_, i) => (
-          <path
-            key={i}
-            d={`M-5 ${149 - i * 4}Q70 ${144 - i * 8} 118 ${122 - i * 4}T220 ${83 - i}T350 ${80 - i * 3}L405 ${25 + i * 4}`}
-            stroke={i % 6 ? 'currentColor' : '#ba202a'}
-          />
-        ))}
-      {id === 'simulation' &&
-        Array.from({ length: 18 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="200"
-            cy="90"
-            rx="130"
-            ry="41"
-            stroke={i % 4 ? 'currentColor' : '#ba202a'}
-            transform={`rotate(${i * 6 - 50} 200 90)`}
-          />
-        ))}
-    </svg>
-  )
+  return <span className={'painting ' + id} aria-hidden="true" />
 }
 function PolicyChart() {
   const [metric, set] = useState(1)
@@ -345,7 +242,10 @@ export default function Study({ item, close, change }) {
           {item.title}
         </h2>
         <small>{item.by}</small>
-        <p className="lead">{item.summary}</p>
+        <div className="study-intro">
+          <Artwork id={item.id} />
+          <p className="lead">{item.summary}</p>
+        </div>
         {item.id === 'stance' && <Publication />}
         {item.id === 'advising' && <Advisor />}
         {item.id === 'chess' && <Chess />}
