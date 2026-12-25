@@ -1,8 +1,9 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import { tracks, clock, total } from './tracks'
 import Icon from './Icon'
 import { BookLink, Photo } from './PhotoBook'
 import { leadPhoto } from './photos'
+import { palettes } from './palettes'
 import { useListening, Sync, Waveform, useTime, Scrubber } from './Player'
 
 function IndexPlay({ track, close }) {
@@ -12,10 +13,11 @@ function IndexPlay({ track, close }) {
     <button
       className="index-play"
       aria-label={(active ? 'Pause ' : 'Play ') + track.title}
+      title={(active ? 'Pause ' : 'Play ') + track.title}
       onClick={() => {
-        if (active) player.toggle()
+        if (!close || active) player.toggle(track.index)
         else {
-          close?.()
+          close()
           player.navigate(track.index, 'play')
         }
       }}
@@ -28,15 +30,159 @@ function IndexPlay({ track, close }) {
   )
 }
 
-function IndexRow({ track, close, preview }) {
-  const { player, chapter } = useListening()
+// Hover is silent. One play request on release avoids restarting the audio
+// graph every time the pointer moves, including when picking a new song.
+function TrackSeek({ track, bars }) {
+  const { player } = useListening()
+  const seconds = useTime(player, track.index)
+  const [preview, show] = useState(null)
+  const dragging = useRef(false)
+  const at = (e) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    return Math.min(
+      track.duration,
+      Math.max(0, ((e.clientX - box.left) / box.width) * track.duration),
+    )
+  }
+  const value = preview ?? seconds
+  const percent = Math.min((value / track.duration) * 100, 100)
+  const start = (at) => player.cue(track.index, true, Math.min(at, track.duration - 0.5))
+  return (
+    <div className={'sample' + (preview !== null ? ' sampling' : '')}>
+      <div className="sample-wave" style={{ '--position': percent + '%' }}>
+        <Waveform bars={bars} track={track} fill={percent} />
+        <input
+          type="range"
+          min="0"
+          step="1"
+          max={Math.floor(track.duration)}
+          value={Math.floor(value)}
+          aria-label={'Play ' + track.title + ' from selected time'}
+          aria-valuetext={clock(value) + ' of ' + clock(track.duration)}
+          onPointerDown={(e) => {
+            if (!e.isPrimary || e.button !== 0) return
+            dragging.current = true
+            e.currentTarget.setPointerCapture(e.pointerId)
+            show(at(e))
+          }}
+          onPointerMove={(e) => {
+            if (e.isPrimary && (dragging.current || e.pointerType === 'mouse')) show(at(e))
+          }}
+          onPointerLeave={() => {
+            if (!dragging.current) show(null)
+          }}
+          onPointerCancel={() => {
+            dragging.current = false
+            show(null)
+          }}
+          onPointerUp={(e) => {
+            if (!e.isPrimary || !dragging.current) return
+            dragging.current = false
+            start(at(e))
+            show(null)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault()
+              player.toggle(track.index)
+            }
+          }}
+          onChange={(e) => {
+            if (!dragging.current) {
+              show(null)
+              start(Number(e.target.value))
+            }
+          }}
+        />
+      </div>
+      <time aria-hidden="true">{clock(preview ?? (seconds > 0 ? seconds : track.duration))}</time>
+    </div>
+  )
+}
+
+// Read the playing track's four frequency bands from the shared analyser.
+// Stop sampling whenever the meter leaves the viewport.
+function LevelMeter() {
+  const { player } = useListening()
+  const ref = useRef(null)
+  const { analyser, muted } = player
+  useEffect(() => {
+    const node = analyser.current
+    if (!node || muted) return
+    const element = ref.current
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const bins = new Uint8Array(node.frequencyBinCount)
+    const bands = [60, 240, 820, 2300, 5800].map((hz) =>
+      Math.round((hz * node.fftSize) / node.context.sampleRate),
+    )
+    let visible = false,
+      frame = 0,
+      previous = 0
+    function render(now) {
+      frame = requestAnimationFrame(render)
+      if (now - previous < 50) return
+      previous = now
+      node.getByteFrequencyData(bins)
+      for (let i = 0; i < element.children.length; i++) {
+        let sum = 0
+        for (let k = bands[i]; k < bands[i + 1]; k++) sum += bins[k]
+        const power = sum / (bands[i + 1] - bands[i]) / 255
+        element.children[i].style.setProperty('--level', Math.max(0.14, power ** 1.15))
+      }
+    }
+    function sync() {
+      cancelAnimationFrame(frame)
+      if (visible && !motion.matches) frame = requestAnimationFrame(render)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(element)
+    motion.addEventListener('change', sync)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      motion.removeEventListener('change', sync)
+      for (const bar of element.children) bar.style.removeProperty('--level')
+    }
+  }, [analyser, muted])
+  return (
+    <span className="equalizer" ref={ref}>
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
+
+function TileProgress({ track }) {
+  const { player } = useListening()
+  const seconds = useTime(player, track.index)
+  return (
+    <span className="tile-progress" aria-hidden="true">
+      <i style={{ transform: 'scaleX(' + Math.min(1, seconds / track.duration) + ')' }} />
+    </span>
+  )
+}
+
+function IndexRow({ track, close, preview, grid, bars }) {
+  const { player, chapter, openBook } = useListening()
   const loaded = track.index === player.current
   const active = loaded && player.playing
-  const seconds = useTime(player, track.index)
+  const frame = leadPhoto(track.index)
+  const colors = palettes[track.index]
   return (
     <li
       className={loaded ? 'selected' : ''}
-      style={{ '--row': track.index }}
+      style={{
+        '--row': track.index,
+        '--row-ink': colors.accent,
+        '--row-color': colors.wave,
+        '--row-print': colors.deck,
+        '--row-light': colors.signal,
+      }}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') preview?.(track.index)
       }}
@@ -44,17 +190,9 @@ function IndexRow({ track, close, preview }) {
         if (e.target.matches(':focus-visible')) preview?.(track.index, true)
       }}
     >
+      {grid && <Photo frame={frame} decorative eager />}
       <span aria-hidden="true" className="song-id">
-        {active ? (
-          <span className="equalizer">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : (
-          track.number
-        )}
+        {active ? <LevelMeter /> : track.number}
       </span>
       <IndexPlay track={track} close={close} />
       <a
@@ -71,41 +209,95 @@ function IndexRow({ track, close, preview }) {
         <span className="index-name">
           <strong>{track.label}</strong>
           <span>
-            {track.title} <span className="separator">/</span> {track.name}
+            {grid ? (
+              track.name
+            ) : (
+              <>
+                {track.title} <span className="separator">/</span> {track.name}
+              </>
+            )}
           </span>
         </span>
-        <Waveform small track={track} fill={(seconds / track.duration) * 100} />
-        <time>{clock(track.duration)}</time>
         <Icon name="arrow" size={17} />
       </a>
+      {!grid && !close && (
+        <button
+          className="index-shot"
+          aria-label={'Open ' + track.name + ' in photo book'}
+          aria-haspopup="dialog"
+          onClick={() => openBook(frame.index)}
+        >
+          <Photo frame={frame} decorative eager />
+          <span>
+            <Icon name="expand" size={16} />
+          </span>
+        </button>
+      )}
+      {!grid && <TrackSeek track={track} bars={bars} />}
+      {grid && loaded && <TileProgress track={track} />}
     </li>
   )
 }
 
 export function TrackIndex({ close, preview }) {
+  const [grid, setGrid] = useState(false)
   const hover = useRef()
+  const list = useRef(null)
+  const [bars, setBars] = useState(34)
+  // All rows in this list have the same waveform width. Keep the lines
+  // distinct when the waveform moves below the title on narrow screens.
+  useEffect(() => {
+    if (grid) return
+    const observer = new ResizeObserver(([entry]) => {
+      const count = Math.round(entry.contentRect.width / 2.8)
+      setBars(Math.max(16, Math.min(count, 120)))
+    })
+    observer.observe(list.current.querySelector('.sample-wave'))
+    return () => observer.disconnect()
+  }, [grid])
   useEffect(() => () => clearTimeout(hover.current), [])
   function peek(i, instant = false) {
     if (!preview) return
     clearTimeout(hover.current)
     if (i === null || instant) preview(i)
-    else hover.current = setTimeout(() => preview(i), 145)
+    else hover.current = setTimeout(() => preview(i), 125)
   }
   return (
     <nav className="album-index" aria-label="Portfolio tracklist">
       <div className="index-heading">
         <h2 id={close ? 'queue-heading' : undefined}>Tracklist</h2>
         <span>
-          {tracks.length} tracks <b>·</b> {Math.floor(total / 60)} min {Math.round(total % 60)} sec
+          <span className="total-tracks">{tracks.length} tracks</span> <b>·</b>{' '}
+          {Math.floor(total / 60)} min {Math.round(total % 60)} sec
         </span>
-        {close && (
+        {close ? (
           <button className="close-queue" aria-label="Close tracklist" onClick={close}>
             <Icon name="close" />
           </button>
+        ) : (
+          <div className="track-view" role="group" aria-label="Tracklist view">
+            <button
+              title="List view"
+              aria-label="List view"
+              aria-pressed={!grid}
+              onClick={() => setGrid(false)}
+            >
+              <Icon name="rows" size={18} />
+            </button>
+            <button
+              title="Photo view"
+              aria-label="Photo view"
+              aria-pressed={grid}
+              onClick={() => setGrid(true)}
+            >
+              <Icon name="tiles" size={17} />
+            </button>
+          </div>
         )}
       </div>
       <ol
-        className="songs"
+        ref={list}
+        className={'songs ' + (grid ? 'photo-grid' : 'track-rows')}
         onPointerLeave={() => peek(null)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) peek(null)
@@ -116,6 +308,8 @@ export function TrackIndex({ close, preview }) {
             key={track.section}
             track={track}
             close={close}
+            grid={grid}
+            bars={bars}
             preview={preview ? peek : undefined}
           />
         ))}

@@ -11,9 +11,10 @@ export default function Cover({ preview }) {
   const chapter = compact ? 0 : section
   const record = tracks[chapter]
   const intro = chapter === 0
-  const active = player.playing && player.current === chapter
+  const disc = intro ? player.current : chapter
+  const active = player.playing && player.current === disc
   return (
-    <aside className="stage" style={{ '--deck': record.paper }} aria-label="Album sleeve">
+    <aside className="stage" aria-label="Album sleeve">
       <div className="deck">
         <Record
           index={chapter}
@@ -39,9 +40,9 @@ export default function Cover({ preview }) {
           )}
         </div>
         <div className="deck-actions">
-          <button className="btn listen" onClick={() => player.toggle(chapter)}>
+          <button className="btn listen" onClick={() => player.toggle(disc)}>
             <Icon key={active ? 'pause' : 'play'} name={active ? 'pause' : 'play'} size={17} />
-            {active ? 'Pause' : intro ? 'Play portfolio' : 'Play track'}
+            {active ? 'Pause' : intro && disc === 0 ? 'Play portfolio' : 'Play track'}
           </button>
           {intro ? (
             <a href={files[0].url} download>

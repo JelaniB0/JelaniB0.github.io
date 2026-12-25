@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { inks } from './photos'
+import { inks } from './palettes'
 
 // A printed set of parallel curves at rest. While listening, bass and midrange
 // from the same playback graph bend the two exposed ends of the lines.

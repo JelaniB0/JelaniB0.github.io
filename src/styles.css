@@ -17,7 +17,6 @@
   background: var(--paper);
   scroll-behavior: smooth;
   --orange: #ff5b2d;
-  --accent: var(--orange);
   --player: calc(84px + env(safe-area-inset-bottom, 0px));
   --space: calc(100svh - var(--navheight) - var(--player));
   scroll-padding-bottom: var(--player);
@@ -491,15 +490,6 @@ body {
   padding-inline: 2px;
   color: #918f86;
 }
-.pick .wave {
-  color: #aaa89f;
-  width: clamp(55px, 6vw, 104px);
-  height: 24px;
-}
-.pick time {
-  color: var(--soft);
-  font: 13px var(--mono);
-}
 .pick > svg:last-child {
   transition: transform 0.23s;
   transform: rotate(90deg);
@@ -508,9 +498,7 @@ body {
   transform: rotate(90deg) translate(2px, -2px);
 }
 .selected .song-id,
-.selected .index-name strong,
-.selected .pick .wave,
-.pick:hover .wave {
+.selected .index-name strong {
   color: var(--red);
 }
 .equalizer {
@@ -521,30 +509,27 @@ body {
 }
 .equalizer i {
   width: 2.5px;
-  height: 75%;
+  height: 100%;
   background: var(--orange);
-  animation: meter 0.76s ease-in-out infinite alternate;
+  transform: scaleY(var(--level, var(--rest, 0.65)));
 }
 .equalizer i:nth-child(2) {
-  animation-delay: -0.4s;
-  height: 100%;
+  --rest: 1;
 }
 .equalizer i:nth-child(3) {
-  animation-delay: -0.62s;
+  --rest: 0.5;
 }
 .equalizer i:nth-child(4) {
-  height: 56%;
-  animation-delay: -0.22s;
+  --rest: 0.8;
 }
-@keyframes meter {
-  0% {
-    transform: scaleY(0.19);
+@media (prefers-reduced-motion: no-preference) {
+  .equalizer i {
+    transition: transform 0.09s linear;
   }
-  48% {
-    transform: scaleY(1);
-  }
-  100% {
-    transform: scaleY(0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .equalizer i {
+    transform: scaleY(var(--rest, 0.65));
   }
 }
 .index-footer {
@@ -624,9 +609,6 @@ body {
 }
 .queue .index-name > span {
   font-size: 13px;
-}
-.queue .pick .wave {
-  width: 65px;
 }
 .queue .pick {
   gap: 15px;
@@ -1785,9 +1767,6 @@ button:disabled {
   .pick {
     gap: 12px;
   }
-  .pick .wave {
-    width: 48px;
-  }
   .cut {
     gap: 13px;
   }
@@ -1812,9 +1791,6 @@ button:disabled {
     display: none;
   }
   .index-footer > span {
-    display: none;
-  }
-  .pick .wave {
     display: none;
   }
   .deck-actions {
@@ -2005,9 +1981,6 @@ button:disabled {
   .pick {
     gap: 16px;
   }
-  .pick .wave {
-    display: block;
-  }
   .index-play img {
     width: 42px;
   }
@@ -2182,9 +2155,6 @@ button:disabled {
   }
   .pick {
     gap: 10px;
-  }
-  .pick .wave {
-    display: none;
   }
   .queue .songs li {
     gap: 9px;

@@ -204,7 +204,6 @@ function Vinyl({ track, index, player }) {
 }
 
 function Reverse({ track }) {
-  if (track.section === 'home') return <img alt="" src={track.cover} draggable="false" />
   return (
     <span className="liner">
       <span className="liner-label">
@@ -231,12 +230,15 @@ export function Record({ index, browse, player, preview }) {
   const down = useRef(null)
   const swiped = useRef(false)
   const home = index === 0
+  // Keep the portrait on the front when auditioning songs in the index.
+  const disc = home ? player.current : index
+  const showPrint = !home || disc !== 0
   const step = (d) => browse((index + d + tracks.length) % tracks.length)
   return (
-    <div className={home ? 'record' : 'record with-print'}>
+    <div className={showPrint ? 'record with-print' : 'record'}>
       <div className="platter">
-        <Grooves index={preview ?? index} player={player} />
-        <Vinyl key={track.section} track={track} index={index} player={player} />
+        <Grooves index={preview ?? disc} player={player} />
+        <Vinyl key={disc} track={tracks[disc]} index={disc} player={player} />
         <button
           className={'jacket' + (flipped ? ' flipped' : '')}
           type="button"
@@ -280,12 +282,16 @@ export function Record({ index, browse, player, preview }) {
               )}
             </span>
             <span className="face reverse">
-              <Reverse track={track} />
+              {home ? (
+                <img alt="" src={tracks[disc].cover} draggable="false" />
+              ) : (
+                <Reverse track={track} />
+              )}
             </span>
           </span>
         </button>
       </div>
-      {!home && <SleevePrint index={index} />}
+      {showPrint && preview == null && <SleevePrint index={disc} />}
       {home && preview != null && <SleevePrint index={preview} preview />}
       <button type="button" className="flip" onClick={() => flip(!flipped)}>
         <Icon name="flip" size={15} />

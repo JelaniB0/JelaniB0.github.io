@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import Icon from './Icon'
+import { palettes } from './palettes'
 import { tracks, clock } from './tracks'
 
 export const Listening = createContext(null)
@@ -221,9 +222,8 @@ export function useTime(player, index) {
   return index === player.current && point.index === index ? point.seconds : 0
 }
 
-export function Waveform({ track, fill = 0, small = false }) {
+export function Waveform({ track, fill = 0, bars: count = track.peaks.length }) {
   const id = useId()
-  const count = small ? 34 : track.peaks.length
   const bars = React.useMemo(
     () =>
       Array.from({ length: count }, (_, i) => {
@@ -249,7 +249,7 @@ export function Waveform({ track, fill = 0, small = false }) {
       <path
         d={bars}
         stroke={'url(#' + id + ')'}
-        strokeWidth={small ? 2 : 2.5}
+        strokeWidth={count < track.peaks.length ? 2 : 2.5}
         strokeLinecap="round"
       />
     </svg>
@@ -313,7 +313,7 @@ export default function Player() {
   const { playing, current, level, muted } = player
   const track = tracks[current]
   return (
-    <aside className="player" aria-label="Audio player">
+    <aside className="player" style={palettes[current].vars} aria-label="Audio player">
       <audio
         ref={player.audio}
         preload="none"

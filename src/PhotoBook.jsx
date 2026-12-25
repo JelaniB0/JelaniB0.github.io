@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useListening } from './Player'
 import Icon from './Icon'
-import { frames, inks, leadPhoto } from './photos'
+import { frames, leadPhoto, artistPhotos } from './photos'
+import { palettes, inks } from './palettes'
 import { tracks } from './tracks'
 
 export function Photo({ frame, eager = false, decorative = false }) {
@@ -70,10 +71,15 @@ export function SleevePrint({ index, preview = false }) {
   )
 }
 
-// Mobile uses a contact strip because the sleeve scrolls off the screen.
+// On a wide screen, the lead shot already sits on the sleeve.
 export function PhotoStrip({ index }) {
-  const { openBook } = useListening()
-  const photos = frames.filter((p) => p.track === index).slice(0, 2)
+  const { openBook, compact } = useListening()
+  const photosForTrack = artistPhotos(index)
+  const photos = compact
+    ? photosForTrack.slice(0, 2)
+    : photosForTrack.length > 2
+      ? photosForTrack.slice(1)
+      : photosForTrack
   const name = tracks[index].name
   return (
     <div className={'photo-strip' + (photos.length > 1 ? ' multiple' : '')}>
@@ -168,6 +174,7 @@ export default function PhotoBook({ initial, close }) {
   return (
     <dialog
       className="photo-book"
+      style={palettes[frame.track].vars}
       ref={dialog}
       aria-labelledby="book-heading"
       onCancel={close}

@@ -1,0 +1,106 @@
+// Tuned from the jacket colors at display size. The monochrome sleeves
+// borrow a second ink from the artist's concert lighting or portrait.
+const colors = [
+  // paper, deck, dark stock, text accent, signal, wave, four print inks
+  [
+    '#fff8ef',
+    '#f8d9b7',
+    '#361e19',
+    '#a3310b',
+    '#ff733c',
+    '#df5421',
+    ['#ad341f', '#ed572b', '#ff8b37', '#f3ae45'],
+  ],
+  [
+    '#f5faf5',
+    '#c4dfd1',
+    '#122f2c',
+    '#13604e',
+    '#6fe1ad',
+    '#248971',
+    ['#154e43', '#358a6a', '#95b842', '#d2a646'],
+  ],
+  [
+    '#f9faee',
+    '#dfe7a5',
+    '#26321a',
+    '#465e13',
+    '#c1dd57',
+    '#7b9122',
+    ['#344d20', '#728d2d', '#d9aa45', '#d67133'],
+  ],
+  [
+    '#fff7eb',
+    '#ffd4a4',
+    '#431d25',
+    '#932039',
+    '#ffb53e',
+    '#dc5664',
+    ['#9c2537', '#df463c', '#f88e23', '#f5bb47'],
+  ],
+  [
+    '#f4faf7',
+    '#acdfda',
+    '#103534',
+    '#006053',
+    '#59ddc9',
+    '#0e9089',
+    ['#194139', '#138777', '#cc7846', '#984626'],
+  ],
+  [
+    '#f3f9ff',
+    '#a9d9fb',
+    '#062954',
+    '#06478f',
+    '#50d4ff',
+    '#1675db',
+    ['#044284', '#0586d5', '#7675e5', '#fc687f'],
+  ],
+  [
+    '#f7f6ff',
+    '#cfc9ff',
+    '#251e43',
+    '#4e3498',
+    '#b9a0ff',
+    '#7560da',
+    ['#24225c', '#424fc9', '#8457d1', '#cc6cd9'],
+  ],
+  [
+    '#fff6fb',
+    '#f4c9e1',
+    '#3d1d36',
+    '#9b215f',
+    '#ff86b6',
+    '#ca448c',
+    ['#60417e', '#b45088', '#e774ac', '#7baedb'],
+  ],
+  [
+    '#fff5f3',
+    '#ffbbb1',
+    '#2e171b',
+    '#a12231',
+    '#ff6860',
+    '#e33839',
+    ['#4e1b29', '#aa192d', '#e93732', '#ff8252'],
+  ],
+]
+
+export const palettes = colors.map(([paper, deck, stock, accent, signal, wave, inks]) => ({
+  paper,
+  deck,
+  stock,
+  accent,
+  signal,
+  wave,
+  inks,
+  vars: {
+    '--paper': paper,
+    '--deck': deck,
+    '--stock-ink': stock,
+    '--red': accent,
+    '--orange': signal,
+    '--wave': wave,
+  },
+}))
+
+export const inks = palettes.map((p) => p.inks)

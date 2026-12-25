@@ -8,20 +8,21 @@ Use Node 22.12 or newer. Run `npm ci` and `npm run dev` for development. To test
 
 ## Listen and browse
 
-- Select a section title to read, or its cover to start the song. **Play portfolio** starts the opening track. The page loads silently.
+- The page loads silently. Select a section title to read, a cover to play or pause in place, or an artist photo to open the photo book. Hover over a waveform to preview a time, then click or drag to start there. Keyboard users can use the arrow keys to seek and Enter or Space to play or pause.
+- Use **Photo view** beside the track count for an index of portraits and concert shots. Select a photo to open its section or use the play button to listen in place. **List view** restores the waveforms.
 - With **Follow scroll** on, a new section cues its song once scrolling settles. Pausing keeps the site silent as you scroll. Switch it off in the tracklist to keep listening independently of the page.
 - Use the player to seek, skip, pause or reopen the tracklist. Click the sleeve to flip it or the vinyl to play. A swipe or left and right arrow keys on the sleeve move between sections.
 - Timecodes beside papers, projects, jobs and documents start playback at the corresponding markers on each waveform. Opening an article leaves the player mounted.
 
 ## Photo book and motion
 
-Hover over a track or focus it with the keyboard to see its artist beside the vinyl. In each section, select the printed photo to open it at full size. Small screens show photos directly below the section heading. The record shelf switches between album covers and portraits.
+Hover over a track or focus it with the keyboard to preview its palette and artist beside the vinyl. The bottom player keeps the colors of the queued song. Select a photo below a section heading or on the sleeve to open it at full size. The record shelf switches between album covers and portraits.
 
-**Photo book** opens the gallery. Use the arrow keys, swipe, or select a thumbnail to browse the 15 images. Browsing leaves playback alone. Use the song button to listen and Escape to return to the page.
+**Photo book** opens the gallery. Use the arrow keys, swipe, or select a thumbnail to browse the 25 images. Browsing leaves playback alone. Use the song button to listen and Escape to return to the page.
 
-The images live in `public/artists/`. The photo captions, focus points, source links and print colors are in `src/photos.js`. The first entry for each track is its lead image. Credits and licenses are listed in `public/credits.txt`.
+The images live in `public/artists/`. The photo captions, focus points and source links are in `src/photos.js`. The first entry for each track is its lead image. Credits and licenses are listed in `public/credits.txt`.
 
-`src/Grooves.jsx` draws the lines behind the sleeve. A Web Audio analyser supplies the bass and midrange levels during playback. The tonearm follows the current playback position, including after a seek. Reduced-motion settings leave the print static and disable the moving tonearm, record rotation and entrance animations.
+`src/Grooves.jsx` draws the lines behind the sleeve. A Web Audio analyser supplies the bass and midrange levels during playback. The four bars on the active track respond to the same audio. The tonearm and progress line on the active photo follow playback, including after a seek. Reduced-motion settings leave the print static and disable the moving tonearm, record rotation and entrance animations.
 
 ## Edit the portfolio
 
@@ -33,11 +34,13 @@ The images live in `public/artists/`. The photo captions, focus points, source l
 
 ## Recordings
 
-`src/tracks.js` lists each section, artist, sleeve color, artwork and catalog link. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
+`src/tracks.js` lists each section, artist, artwork and catalog link. The paper, sleeve, player, control and groove colors in `src/palettes.js` follow the same track order. Monochrome artwork borrows accent colors from the portraits and stage lights. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
 
 `src/Rotation.jsx` renders the index, section players, record shelf and cues. `src/Player.jsx` controls a shared audio element. It remembers positions during a visit, softens transitions and balances loudness in browsers with Web Audio. The original MP3s are unchanged. Everything in `public/` is publicly accessible. Album art and catalog credits are in `public/credits.txt`.
 
-## Publish
+## Review and publish
+
+The `review/artist-sessions` branch is for local review. Run the development server on that branch to preview it. Pushing there does not publish the site.
 
 The editable React and Vite project is on `main`. GitHub Pages serves the root of `master`. Build from `main`, review `dist/` and copy its contents into a clean worktree of the latest `master`. Keep legacy URLs and `.nojekyll` intact. Review the staged files, push the static build and verify the player, deep links, artwork and downloads on the live site.
 

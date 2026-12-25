@@ -1,5 +1,7 @@
 import React from 'react'
 const icons = {
+  tiles: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  rows: 'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
   expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   film: 'M3 3h18v18H3zM7 3v18m10-18v18M3 8h4m10 0h4M3 16h4m10 0h4M3 12h18',
   flip: 'M20 9a8.5 8.5 0 1 0 .2 5M20 3v6h-6',

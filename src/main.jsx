@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useSyncExternalStore } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import './styles.css'
 import './sessions.css'
+import './colors.css'
+import { palettes } from './palettes'
 import PhotoBook, { PhotoStrip } from './PhotoBook'
 import Cover from './Cover'
 import Rotation, { Tracklist, TrackIndex, ChapterAudio, Cue } from './Rotation'
@@ -107,7 +109,6 @@ function Header() {
   )
 }
 function Heading({ children, id }) {
-  const { compact } = useListening()
   const track = tracks.find((t) => t.section === id)
   return (
     <div className="section-head">
@@ -115,7 +116,7 @@ function Heading({ children, id }) {
         <span>{track.number}</span>
         <h2>{children}</h2>
       </div>
-      {compact && <PhotoStrip index={track.index} />}
+      <PhotoStrip index={track.index} />
       <ChapterAudio index={track.index} />
     </div>
   )
@@ -385,6 +386,15 @@ function App() {
     document.getElementById(id).scrollIntoView({ behavior: 'instant' })
   }
   const player = usePlayer(chapter, jump)
+  const peek = chapter === 0 && !compact && book == null && !queue ? preview : null
+  const theme = peek ?? player.current
+  useLayoutEffect(() => {
+    const palette = palettes[theme]
+    for (const [name, value] of Object.entries(palette.vars)) {
+      document.documentElement.style.setProperty(name, value)
+    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.paper)
+  }, [theme])
   useEffect(() => {
     const change = () => {
       showQueue(false)
@@ -404,7 +414,7 @@ function App() {
       </a>
       <Header />
       <main className="album-layout" id="home">
-        <Cover preview={chapter === 0 ? preview : null} />
+        <Cover preview={peek} />
         <div className="notes">
           <section className="side-one" aria-label="Portfolio overview">
             <TrackIndex preview={compact ? undefined : setPreview} />

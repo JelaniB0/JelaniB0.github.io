@@ -3,7 +3,6 @@ import recordings from './recordings.json'
 export const tracks = [
   {
     section: 'home',
-    paper: '#ebe9e1',
     label: 'Intro',
     name: 'Ludwig van Beethoven',
     title: 'Für Elise',
@@ -14,7 +13,6 @@ export const tracks = [
   },
   {
     section: 'research',
-    paper: '#e4e7e5',
     label: 'Research',
     name: 'Vansire',
     title: 'Metamodernity',
@@ -25,7 +23,6 @@ export const tracks = [
   },
   {
     section: 'projects',
-    paper: '#e3e6d7',
     label: 'Projects',
     name: 'Men I Trust',
     title: 'Seven',
@@ -36,7 +33,6 @@ export const tracks = [
   },
   {
     section: 'experience',
-    paper: '#eee3ce',
     label: 'Experience',
     name: 'Coldplay',
     title: 'Viva La Vida',
@@ -47,7 +43,6 @@ export const tracks = [
   },
   {
     section: 'about',
-    paper: '#ebe0d7',
     label: 'About',
     name: 'Frank Sinatra',
     title: 'My Way',
@@ -58,7 +53,6 @@ export const tracks = [
   },
   {
     section: 'education',
-    paper: '#dce8ed',
     label: 'Education',
     name: 'Gorillaz',
     title: 'On Melancholy Hill',
@@ -69,7 +63,6 @@ export const tracks = [
   },
   {
     section: 'beyond',
-    paper: '#e2e0e2',
     label: 'Off the clock',
     name: 'Destroy Lonely',
     title: 'CRYSTLCSTLES',
@@ -80,7 +73,6 @@ export const tracks = [
   },
   {
     section: 'music',
-    paper: '#e6e4ef',
     label: 'Record shelf',
     name: 'Lil Uzi Vert',
     title: 'Feelings Mutual',
@@ -91,7 +83,6 @@ export const tracks = [
   },
   {
     section: 'documents',
-    paper: '#e5e4e0',
     label: 'Documents',
     name: 'Playboi Carti',
     title: 'Fell in Luv',
