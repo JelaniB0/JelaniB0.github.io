@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import Icon from './Icon'
+import { palettes } from './palettes'
 import { tracks, clock } from './tracks'
 
 export const Listening = createContext(null)
@@ -308,7 +309,7 @@ export function Sync() {
 }
 
 export default function Player() {
-  const { player, openQueue, palettes } = useListening()
+  const { player, openQueue } = useListening()
   const { playing, current, level, muted } = player
   const track = tracks[current]
   return (
@@ -321,17 +322,17 @@ export default function Player() {
         {...player.events}
       />
       <div className="player-inner wrap">
-        <button
-          className="current-song"
-          onClick={() => player.navigate(current)}
-          aria-label={'Go to ' + track.label + ' — ' + track.title + ' by ' + track.name}
-        >
+        <div className="current-song">
           <img src={track.cover} alt="" width="50" height="50" />
-          <span className="song-title">
+          <button
+            className="song-title"
+            onClick={() => player.navigate(current)}
+            aria-label={'Go to ' + track.label + ' — ' + track.title + ' by ' + track.name}
+          >
             <strong>{track.title}</strong>
             <span>{track.name}</span>
-          </span>
-        </button>
+          </button>
+        </div>
         <div className="transport">
           <button aria-label="Previous track" onClick={() => player.advance(-1)}>
             <Icon name="prev" size={20} />

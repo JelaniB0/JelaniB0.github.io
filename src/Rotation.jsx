@@ -3,8 +3,7 @@ import { tracks, clock, total } from './tracks'
 import Icon from './Icon'
 import { BookLink, Photo } from './PhotoBook'
 import { leadPhoto } from './photos'
-import { jackets } from './palettes'
-import { ColorLink } from './ColorPicker'
+import { palettes } from './palettes'
 import { useListening, Sync, Waveform, useTime, Scrubber } from './Player'
 
 function IndexPlay({ track, close }) {
@@ -23,7 +22,6 @@ function IndexPlay({ track, close }) {
         }
       }}
     >
-      <img width="44" height="44" alt="" src={track.cover} />
       <span>
         <Icon name={active ? 'pause' : 'play'} size={18} />
       </span>
@@ -169,7 +167,7 @@ function TileProgress({ track }) {
 }
 
 function IndexRow({ track, close, preview, grid, bars }) {
-  const { player, chapter, openBook, palettes } = useListening()
+  const { player, chapter, openBook } = useListening()
   const loaded = track.index === player.current
   const active = loaded && player.playing
   const frame = leadPhoto(track.index)
@@ -196,6 +194,16 @@ function IndexRow({ track, close, preview, grid, bars }) {
         {active ? <LevelMeter /> : track.number}
       </span>
       <IndexPlay track={track} close={close} />
+      {!grid && (
+        <img
+          className="row-cover"
+          width="44"
+          height="44"
+          alt=""
+          src={track.cover}
+          draggable="false"
+        />
+      )}
       <a
         href={'#' + track.section}
         className="pick"
@@ -317,7 +325,6 @@ export function TrackIndex({ close, preview }) {
       </ol>
       <div className="index-footer">
         <Sync />
-        {!close && <ColorLink label />}
         {close ? <span>Choose a section or play its song.</span> : <BookLink />}
       </div>
     </nav>
@@ -390,7 +397,6 @@ export function ChapterAudio({ index, detail = false }) {
         aria-label={(active ? 'Pause ' : 'Play ') + track.title}
         onClick={() => player.toggle(index)}
       >
-        <img alt="" width="46" height="46" src={track.cover} />
         <Icon name={active ? 'pause' : 'play'} size={19} />
       </button>
       <a
@@ -398,7 +404,8 @@ export function ChapterAudio({ index, detail = false }) {
         href={track.url}
         target="_blank"
         rel="noreferrer"
-        aria-label={track.title + ' on Apple Music'}
+        aria-label={track.title + ' on Spotify'}
+        title="Open in Spotify"
       >
         <strong>
           {track.title} <Icon name="arrow" size={13} />
@@ -413,81 +420,95 @@ export function ChapterAudio({ index, detail = false }) {
   )
 }
 
+function SpotifyLink({ release }) {
+  return (
+    <a
+      href={release.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={release.title + ' on Spotify'}
+    >
+      {release.title} <Icon name="arrow" size={12} />
+    </a>
+  )
+}
+
+function ShelfRow({ track }) {
+  const { player } = useListening()
+  const playing = player.playing && player.current === track.index
+  return (
+    <li>
+      <div className="pressings" aria-hidden="true">
+        {[track, ...track.releases].map((release) => (
+          <img key={release.url} src={release.cover} loading="lazy" alt="" draggable="false" />
+        ))}
+      </div>
+      <div className="shelf-notes">
+        <h3>{track.name}</h3>
+        <SpotifyLink release={track} />
+        <div className="shelf-albums">
+          {track.releases.map((release) => (
+            <SpotifyLink key={release.url} release={release} />
+          ))}
+        </div>
+      </div>
+      <button
+        className="shelf-play"
+        aria-label={(playing ? 'Pause ' : 'Play ') + track.title}
+        onClick={() => player.toggle(track.index)}
+      >
+        <Icon name={playing ? 'pause' : 'play'} size={17} />
+      </button>
+    </li>
+  )
+}
+
 export default function Rotation({ Heading }) {
-  const { player, openBook } = useListening()
-  const [view, setView] = useState('On rotation')
-  const photos = view === 'Artist photos'
-  const more = view === 'More albums'
+  const { openBook } = useListening()
+  const [photos, setPhotos] = useState(false)
   return (
     <section id="music" className="block">
       <Heading id="music">Record shelf</Heading>
       <p>
         Nine of my favorite artists across indie, rap, classical music and rock.{' '}
-        {more
-          ? 'Select an album to open it in Apple Music.'
-          : photos
-            ? 'Pick a portrait to open the photo book.'
-            : 'Pick a record to hear it and jump to its section.'}
+        {photos
+          ? 'Pick a portrait to open the photo book.'
+          : 'Song and album titles open in Spotify.'}
       </p>
       <div className="filters shelf-views" role="group" aria-label="Browse the record shelf">
-        {['On rotation', 'More albums', 'Artist photos'].map((name) => (
-          <button key={name} aria-pressed={view === name} onClick={() => setView(name)}>
-            {name}
-          </button>
-        ))}
+        <button aria-pressed={!photos} onClick={() => setPhotos(false)}>
+          Records
+        </button>
+        <button aria-pressed={photos} onClick={() => setPhotos(true)}>
+          Artist photos
+        </button>
       </div>
-      {more ? (
-        <div className="crate companion-albums">
-          {tracks.map((track) =>
-            jackets[track.index].slice(1).map(({ title, cover, url }) => (
-              <a href={url} key={cover} target="_blank" rel="noreferrer">
-                <img loading="lazy" alt="" src={cover} />
-                <strong>
-                  {title} <Icon name="arrow" size={13} />
-                </strong>
-                <small>{track.name}</small>
-              </a>
-            )),
-          )}
+      {photos ? (
+        <div className="crate">
+          {tracks.map((t) => (
+            <button
+              key={t.section}
+              onClick={() => openBook(leadPhoto(t.index).index)}
+              aria-label={'View ' + t.name + ' in photo book'}
+              aria-haspopup="dialog"
+            >
+              <span>
+                <Photo frame={leadPhoto(t.index)} decorative />
+                <i>
+                  <Icon name="expand" size={22} />
+                </i>
+              </span>
+              <strong>{t.name}</strong>
+              <small>{t.title}</small>
+            </button>
+          ))}
         </div>
       ) : (
-        <div className="crate">
-          {tracks.map((t) => {
-            const active = player.playing && t.index === player.current
-            return (
-              <button
-                key={t.section}
-                onClick={() =>
-                  photos
-                    ? openBook(leadPhoto(t.index).index)
-                    : active
-                      ? player.toggle()
-                      : player.navigate(t.index, 'play')
-                }
-                aria-label={
-                  photos
-                    ? 'View ' + t.name + ' in photo book'
-                    : active
-                      ? 'Pause ' + t.title
-                      : 'Play ' + t.title + ' and open ' + t.label
-                }
-              >
-                <span>
-                  {photos ? (
-                    <Photo frame={leadPhoto(t.index)} decorative />
-                  ) : (
-                    <img src={t.cover} alt="" loading="lazy" />
-                  )}
-                  <i>
-                    <Icon name={photos ? 'expand' : active ? 'pause' : 'play'} size={22} />
-                  </i>
-                </span>
-                <strong>{t.name}</strong>
-                <small>{t.title}</small>
-              </button>
-            )
-          })}
-        </div>
+        <ul className="shelf-list">
+          {tracks.map((track) => (
+            <ShelfRow key={track.section} track={track} />
+          ))}
+        </ul>
       )}
     </section>
   )

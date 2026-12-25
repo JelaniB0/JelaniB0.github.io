@@ -221,9 +221,53 @@
   position: relative;
   z-index: 1;
 }
-.track-rows .index-play img {
+.row-cover {
   height: var(--row-h);
   width: var(--row-h);
+  position: relative;
+  z-index: 1;
+  flex: none;
+  object-fit: cover;
+  user-select: none;
+}
+.track-rows .index-play {
+  width: 32px;
+  height: 40px;
+  color: var(--row-ink);
+}
+.track-rows .index-play span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.track-rows .selected .index-play span,
+.track-rows .index-play:is(:hover, :focus-visible) span {
+  background: var(--row-ink);
+  color: white;
+}
+@container catalog (min-width: 571px) and (max-width: 775px) {
+  .side-one .songs.track-rows li {
+    gap: 1.65cqi;
+    padding-right: 28px;
+  }
+  .side-one .track-rows .index-shot {
+    width: 15cqi;
+  }
+}
+@container catalog (max-width: 620px) {
+  .row-cover {
+    display: none;
+  }
+  .track-rows .index-play {
+    width: 36px;
+  }
+  .track-rows .index-play span {
+    width: 34px;
+    height: 34px;
+  }
+  .track-rows li:not(.selected) .index-play:not(:hover, :focus-visible) span {
+    background: color-mix(in srgb, var(--row-print) 75%, #fff);
+  }
 }
 .track-rows .index-shot {
   display: block;
@@ -446,10 +490,6 @@
       align-self: start;
       margin-top: 1px;
     }
-    .side-one .track-rows li .index-play img {
-      width: 44px;
-      height: 44px;
-    }
     .side-one .track-rows .pick {
       padding: 0;
       grid-area: pick;
@@ -548,10 +588,6 @@
       grid-template-areas: 'cover pick still' 'cover seek seek';
       column-gap: 9px;
     }
-    .side-one .track-rows .index-play img {
-      width: 38px;
-      height: 38px;
-    }
     .side-one .track-rows .index-shot {
       width: 20cqi;
       height: 38px;
@@ -578,10 +614,6 @@
     }
     .side-one .track-rows .index-shot {
       width: 15cqi;
-    }
-    .side-one .track-rows li .index-play img {
-      width: 35px;
-      height: 35px;
     }
     .side-one .track-rows .sample time {
       display: none;
@@ -731,9 +763,6 @@
   width: 34px;
   background: #171715b8;
   color: white;
-}
-.photo-grid .index-play img {
-  display: none;
 }
 .photo-grid .index-play span {
   position: static;

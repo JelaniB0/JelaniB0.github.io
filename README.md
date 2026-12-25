@@ -8,19 +8,15 @@ Use Node 22.12 or newer. Run `npm ci` and `npm run dev` for development. To test
 
 ## Listen and browse
 
-- The page loads silently. Select a section title to read, a cover to play or pause in place, or an artist photo to open the photo book. Hover over a waveform to preview a time, then click or drag to start there. Keyboard users can use the arrow keys to seek and Enter or Space to play or pause.
+- The page loads silently. Select a section title to read, a play button to listen in place, or an artist photo to open the photo book. Hover over a waveform to preview a time, then click or drag to start there. Keyboard users can use the arrow keys to seek and Enter or Space to play or pause.
 - Use **Photo view** beside the track count for an index of portraits and concert shots. Select a photo to open its section or use the play button to listen in place. **List view** restores the waveforms.
 - With **Follow scroll** on, a new section cues its song once scrolling settles. Pausing keeps the site silent as you scroll. Switch it off in the tracklist to keep listening independently of the page.
 - Use the player to seek, skip, pause or reopen the tracklist. Click the sleeve to flip it or the vinyl to play. A swipe or left and right arrow keys on the sleeve move between sections.
 - Timecodes beside papers, projects, jobs and documents start playback at the corresponding markers on each waveform. Opening an article leaves the player mounted.
 
-## Cover colors
+## Record shelf
 
-Open **Cover colors** below the tracklist or select the stack of albums beside a chapter heading. Each artist has three covers. Choose one to change that song’s gradient, sleeve, turntable and player colors. The first cover restores the original colors. Your selections last until reload.
-
-Use the arrows or swipe across the artwork to switch artists. Browsing keeps playback and your reading position intact. The player thumbnail always shows the source release. On the home page, flip the portrait to see the chosen sleeve.
-
-**More albums** on the record shelf links to the 18 additional releases on Apple Music. The site only plays the original nine supplied files.
+The gradients follow each track. Flip a section’s sleeve to see two more releases by the same artist. The record shelf shows the covers together as a stack. Select a song or album title to open Spotify, or use the separate play button to hear the supplied recording on the site.
 
 ## Photo book and motion
 
@@ -42,13 +38,11 @@ The images live in `public/artists/`. The photo captions, focus points and sourc
 
 ## Recordings
 
-`src/tracks.js` lists each section, artist, artwork and catalog link. In `src/palettes.js`, each row holds the source palette and two alternate jackets for one track. Their cover images live in `public/sleeves/`. The last four inks supply the printed lines and the gradients in `src/sleeves.css`. Monochrome artwork borrows accent colors from the portraits and stage lights. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
+`src/tracks.js` lists each section, artist, artwork and catalog link. Each track includes two additional releases with cover images in `public/sleeves/` and direct Spotify links. Each row in `src/palettes.js` holds one track’s colors. The last four inks supply the printed lines and the gradients in `src/sleeves.css`. Monochrome artwork borrows accent colors from the portraits and stage lights. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
 
 `src/Rotation.jsx` renders the index, section players, record shelf and cues. `src/Player.jsx` controls a shared audio element. It remembers positions during a visit, softens transitions and balances loudness in browsers with Web Audio. The original MP3s are unchanged. Everything in `public/` is publicly accessible. Album art and catalog credits are in `public/credits.txt`.
 
 ## Review and publish
-
-The `review/artist-sessions` branch is for local review. Run the development server on that branch to preview it. Pushing there does not publish the site.
 
 The editable React and Vite project is on `main`. GitHub Pages serves the root of `master`. Build from `main`, review `dist/` and copy its contents into a clean worktree of the latest `master`. Keep legacy URLs and `.nojekyll` intact. Review the staged files, push the static build and verify the player, deep links, artwork and downloads on the live site.
 

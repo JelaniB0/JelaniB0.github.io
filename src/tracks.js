@@ -9,7 +9,19 @@ export const tracks = [
     album: 'Beethoven 2020 – Keyboard Works 2',
     year: '2019',
     slug: 'beethoven-2020',
-    url: 'https://music.apple.com/us/album/f%C3%BCr-elise-bagatelle-in-a-minor-woo-59/1484954456?i=1484954465',
+    url: 'https://open.spotify.com/track/2xxQhZKBuWyro7RLOvdmhx',
+    releases: [
+      {
+        title: 'Symphony No. 9',
+        cover: './sleeves/symphony-9.jpg',
+        url: 'https://open.spotify.com/album/745OTb1REdERaAzBPzYCXy',
+      },
+      {
+        title: 'Symphonies Nos. 5 & 6',
+        cover: './sleeves/fifth-and-sixth.jpg',
+        url: 'https://open.spotify.com/album/0AjpwBLKFqlDeoUdfG4TPs',
+      },
+    ],
   },
   {
     section: 'research',
@@ -19,7 +31,19 @@ export const tracks = [
     album: 'Metamodernity (Single)',
     year: '2019',
     slug: 'metamodernity',
-    url: 'https://music.apple.com/us/album/metamodernity/1624143006?i=1624143007',
+    url: 'https://open.spotify.com/track/4RGWHfQeJftd5XrP8JUgFj',
+    releases: [
+      {
+        title: 'Angel Youth',
+        cover: './sleeves/angel-youth.jpg',
+        url: 'https://open.spotify.com/album/3Zqe5icElI6gNEM9v3UpXN',
+      },
+      {
+        title: 'Reflections and Reveries',
+        cover: './sleeves/reflections-and-reveries.jpg',
+        url: 'https://open.spotify.com/album/39CdMCVQimQVahNIU6Semz',
+      },
+    ],
   },
   {
     section: 'projects',
@@ -29,7 +53,19 @@ export const tracks = [
     album: 'Seven (Single)',
     year: '2018',
     slug: 'seven',
-    url: 'https://music.apple.com/us/album/seven/1720792668?i=1720792669',
+    url: 'https://open.spotify.com/track/5QvditjxADt1HMKPgaMjJm',
+    releases: [
+      {
+        title: 'Oncle Jazz',
+        cover: './sleeves/oncle-jazz.jpg',
+        url: 'https://open.spotify.com/album/4W4gNYa4tt3t8V6FmONWEK',
+      },
+      {
+        title: 'Untourable Album',
+        cover: './sleeves/untourable-album.jpg',
+        url: 'https://open.spotify.com/album/7FkJxlcljM6Ix0pC2JSNOE',
+      },
+    ],
   },
   {
     section: 'experience',
@@ -39,7 +75,19 @@ export const tracks = [
     album: 'Viva La Vida or Death and All His Friends',
     year: '2008',
     slug: 'viva-la-vida',
-    url: 'https://music.apple.com/us/album/viva-la-vida/1122773394?i=1122773680',
+    url: 'https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b',
+    releases: [
+      {
+        title: 'Parachutes',
+        cover: './sleeves/parachutes.jpg',
+        url: 'https://open.spotify.com/album/6ZG5lRT77aJ3btmArcykra',
+      },
+      {
+        title: 'Mylo Xyloto',
+        cover: './sleeves/mylo-xyloto.jpg',
+        url: 'https://open.spotify.com/album/2R7iJz5uaHjLEVnMkloO18',
+      },
+    ],
   },
   {
     section: 'about',
@@ -49,7 +97,19 @@ export const tracks = [
     album: 'My Way (Expanded Edition)',
     year: '1969',
     slug: 'my-way',
-    url: 'https://music.apple.com/us/album/my-way/1443456452?i=1443456629',
+    url: 'https://open.spotify.com/track/2YkIDPL5lGhRhomCq4S2RO',
+    releases: [
+      {
+        title: 'Come Fly With Me',
+        cover: './sleeves/come-fly-with-me.jpg',
+        url: 'https://open.spotify.com/album/66v9QmjAj0Wwhh2OpbU4BE',
+      },
+      {
+        title: 'In the Wee Small Hours',
+        cover: './sleeves/in-the-wee-small-hours.jpg',
+        url: 'https://open.spotify.com/album/3GmwKB1tgPZgXeRJZSm9WX',
+      },
+    ],
   },
   {
     section: 'education',
@@ -59,7 +119,19 @@ export const tracks = [
     album: 'Plastic Beach',
     year: '2010',
     slug: 'plastic-beach',
-    url: 'https://music.apple.com/us/album/on-melancholy-hill/850569437?i=850569480',
+    url: 'https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3',
+    releases: [
+      {
+        title: 'Demon Days',
+        cover: './sleeves/demon-days.jpg',
+        url: 'https://open.spotify.com/album/0bUTHlWbkSQysoM3VsWldT',
+      },
+      {
+        title: 'The Now Now',
+        cover: './sleeves/the-now-now.jpg',
+        url: 'https://open.spotify.com/album/2S5icSqd4OrTBCX87XchIS',
+      },
+    ],
   },
   {
     section: 'beyond',
@@ -69,7 +141,19 @@ export const tracks = [
     album: 'NO STYLIST',
     year: '2022',
     slug: 'no-stylist',
-    url: 'https://music.apple.com/us/album/crystlcstles/1677446690?i=1677447008',
+    url: 'https://open.spotify.com/track/18Xl6EeHQeowQAvQFtpaUC',
+    releases: [
+      {
+        title: 'If Looks Could Kill',
+        cover: './sleeves/if-looks-could-kill.jpg',
+        url: 'https://open.spotify.com/album/2Sl8X3Uu2N4B2pVa9y5U29',
+      },
+      {
+        title: 'LOVE LASTS FOREVER',
+        cover: './sleeves/love-lasts-forever.jpg',
+        url: 'https://open.spotify.com/album/58IBgtbmRfMrGBbnMrDq2A',
+      },
+    ],
   },
   {
     section: 'music',
@@ -79,7 +163,19 @@ export const tracks = [
     album: 'Luv Is Rage 2',
     year: '2017',
     slug: 'luv-is-rage-2',
-    url: 'https://music.apple.com/us/album/feelings-mutual/1274598012?i=1274598328',
+    url: 'https://open.spotify.com/track/5Y3Tj0wJhKAaPbwWxXxZGS',
+    releases: [
+      {
+        title: 'Lil Uzi Vert vs. the World',
+        cover: './sleeves/lil-uzi-vert-vs-the-world.jpg',
+        url: 'https://open.spotify.com/album/7mgdTKTCdfnLoa1HXHvLYM',
+      },
+      {
+        title: 'Eternal Atake',
+        cover: './sleeves/eternal-atake.jpg',
+        url: 'https://open.spotify.com/album/7IyoGB8J31fvQDwGtHAq9m',
+      },
+    ],
   },
   {
     section: 'documents',
@@ -89,7 +185,19 @@ export const tracks = [
     album: 'Die Lit',
     year: '2018',
     slug: 'die-lit',
-    url: 'https://music.apple.com/us/album/fell-in-luv-feat-bryson-tiller/1381553184?i=1381553481',
+    url: 'https://open.spotify.com/track/1s9DTymg5UQrdorZf43JQm',
+    releases: [
+      {
+        title: 'Whole Lotta Red',
+        cover: './sleeves/whole-lotta-red.jpg',
+        url: 'https://open.spotify.com/album/2QRedhP5RmKJiJ1i8VgDGR',
+      },
+      {
+        title: 'MUSIC',
+        cover: './sleeves/music.jpg',
+        url: 'https://open.spotify.com/album/0fSfkmx0tdPqFYkJuNX74a',
+      },
+    ],
     credit: 'feat. Bryson Tiller',
   },
 ].map((track, index) => ({

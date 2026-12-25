@@ -4,6 +4,7 @@ import Icon from './Icon'
 import useGallerySwipe from './useGallerySwipe'
 import { frames, leadPhoto, artistPhotos } from './photos'
 import { tracks } from './tracks'
+import { palettes } from './palettes'
 
 export function Photo({ frame, eager = false, decorative = false }) {
   return (
@@ -38,7 +39,7 @@ export function BookLink() {
 
 // The tracklist's preview is deliberately passive. Only a section print opens a dialog.
 export function SleevePrint({ index, preview = false }) {
-  const { openBook, palettes } = useListening()
+  const { openBook } = useListening()
   const frame = leadPhoto(index)
   const track = tracks[index]
   const inside = (
@@ -101,7 +102,7 @@ export function PhotoStrip({ index }) {
 }
 
 export default function PhotoBook({ initial, close }) {
-  const { player, palettes } = useListening()
+  const { player } = useListening()
   const [position, select] = useState(initial)
   const frame = frames[position]
   const artist = tracks[frame.track]
