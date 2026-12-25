@@ -198,7 +198,7 @@ export const roles = [
     'Software Engineer Intern',
     'Jun – Aug 2026',
     'Roseland, NJ',
-    'I automated daily data ingestion and built PySpark pipelines for financial crime risk analysts. The new sampling workflow cut manual tuning and sampling from about two months to one. A Databricks dashboard let analysts recalculate risk across 2.2 million KYC records in about 10 seconds.',
+    'I automated daily data ingestion and built PySpark pipelines that processed 27.6 million KYC records for financial crime risk analysts. The new sampling workflow cut manual tuning and sampling from about two months to one. A Databricks dashboard let analysts recalculate risk across 2.2 million KYC records in about 10 seconds.',
     'PySpark, SQL, Databricks, Delta Lake, Unity Catalog, Jenkins, Bitbucket',
   ],
   [
@@ -302,9 +302,9 @@ export const artists = [
 ].map(([name, title, slug, url]) => ({ name, title, cover: './sleeves/' + slug + '.jpg', url }))
 
 export const workTitles = {
-  routing: 'Which model should answer?',
-  advising: 'A course advisor for Rutgers CS',
-  stance: 'Reading the firearm policy debate',
+  routing: 'Difficulty-aware LLM routing',
+  advising: 'Rutgers CS course advisor',
+  stance: 'Stance detection in firearm policy debates',
   discharge: 'DischargeAI',
   chess: 'Challenge-Aware Chess',
   trending: 'RUTrending',

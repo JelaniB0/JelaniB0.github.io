@@ -2,9 +2,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { paper, results, research, projects, workTitles } from './content'
 import Icon from './Icon'
 
-export function Artwork({ id }) {
-  return <span className={'painting ' + id} aria-hidden="true" />
-}
 function PolicyChart() {
   const [metric, set] = useState(1)
   return (
@@ -242,10 +239,7 @@ export default function Study({ item, close, change }) {
           {item.title}
         </h2>
         <small>{item.by}</small>
-        <div className="study-intro">
-          <Artwork id={item.id} />
-          <p className="lead">{item.summary}</p>
-        </div>
+        <p className="lead">{item.summary}</p>
         {item.id === 'stance' && <Publication />}
         {item.id === 'advising' && <Advisor />}
         {item.id === 'chess' && <Chess />}

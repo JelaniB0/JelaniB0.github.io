@@ -1,14 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/manrope'
+import '@fontsource-variable/geist'
 import './styles.css'
-import '@fontsource-variable/newsreader/wght.css'
-import '@fontsource-variable/newsreader/wght-italic.css'
 import Cover from './Cover'
 import Rotation from './Rotation'
 import { workTitles } from './content'
 import Icon from './Icon'
-import Study, { Artwork } from './Study'
+import Study from './Study'
 import {
   github,
   linkedin,
@@ -20,7 +18,6 @@ import {
   coursework,
   skills,
 } from './content'
-import portrait from '../websiteimg.png'
 import gallery from '../secondiwebimg.jpg'
 
 const sections = ['Research', 'Projects', 'Experience', 'About', 'Music', 'Documents']
@@ -37,11 +34,18 @@ function HomeLink() {
   }, [])
   return (
     <a href="#home" className="logo" aria-label={'Home. New Jersey, ' + time}>
-      <svg width="38" height="32" viewBox="0 -3 44 32" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M1 14Q9 11 17 18Q22 9 35 9Q24 12 18 23Q10 15 1 14ZM23 4Q28 3 32 6Q37 1 43 2Q36 4 32 9Q28 5 23 4Z"
-        />
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="1.5"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+        <path d="M2 12h20M4 6.2Q12 10 20 6.2M4 17.8Q12 14 20 17.8" />
       </svg>
       <span>
         New Jersey <time>{time}</time>
@@ -94,7 +98,7 @@ function Header() {
   }, [])
   return (
     <header
-      className={'mast ' + (atTop ? 'sky' : 'paper')}
+      className={atTop ? 'mast' : 'mast scrolled'}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           toggle(false)
@@ -141,38 +145,15 @@ function Heading({ children }) {
   return <h2 className="heading">{children}</h2>
 }
 function Work({ items, id, children }) {
-  const [current, show] = useState(items[0])
   return (
     <section id={id} className="wrap block work">
-      <div className="plate">
-        <Heading>{children}</Heading>
-        <a href={'#' + current.id} aria-label={'Open ' + current.title} className="print-stack">
-          <Artwork key={current.id} id={current.id} />
-          <span>
-            {workTitles[current.id] || current.title} <Icon name="arrow" size={16} />
-          </span>
-        </a>
-      </div>
+      <Heading>{children}</Heading>
       <div className="work-list">
         {items.map((item) => (
-          <a
-            className="entry"
-            key={item.id}
-            href={'#' + item.id}
-            onFocus={() => show(item)}
-            onMouseEnter={() => show(item)}
-          >
-            <Artwork id={item.id} />
-            <div>
-              <div className="eyebrow">{item.type}</div>
-              <h3>{workTitles[item.id] || item.title}</h3>
-              <p>
-                {item.id === 'stance'
-                  ? 'How views on four firearm policies differ across Reddit, Bluesky and Truth Social.'
-                  : item.summary}
-              </p>
-            </div>
-            <Icon name="arrow" size={24} />
+          <a className="entry" key={item.id} href={'#' + item.id}>
+            <h3>{workTitles[item.id]}</h3>
+            <span>{item.type}</span>
+            <Icon name="arrow" size={21} />
           </a>
         ))}
       </div>
@@ -183,7 +164,7 @@ function Experience() {
   return (
     <section id="experience" className="wrap block">
       <Heading>Experience</Heading>
-      {roles.map(([org, role, date, place, text, tools], i) => (
+      {roles.map(([org, role, date, place, text, tools]) => (
         <article className="role" key={org}>
           <div>
             <h3>{org}</h3>
@@ -194,20 +175,6 @@ function Experience() {
           <div>
             <h4>{role}</h4>
             <p>{text}</p>
-            {i === 0 && (
-              <div className="metrics">
-                {[
-                  ['27.6M', 'KYC records processed'],
-                  ['50%', 'less manual tuning time'],
-                  ['2.2M', 'records in the dashboard'],
-                ].map(([n, label]) => (
-                  <div key={n}>
-                    <b>{n}</b>
-                    {label}
-                  </div>
-                ))}
-              </div>
-            )}
             <small>{tools}</small>
           </div>
         </article>
@@ -265,30 +232,22 @@ function Education() {
 function About() {
   return (
     <>
-      <section id="about" className="wrap block split about">
-        <img
-          loading="lazy"
-          src={portrait}
-          alt="Jelani overlooking the National Mall in Washington, DC"
-        />
+      <section id="about" className="wrap block about">
+        <Heading>About me</Heading>
         <div>
-          <Heading>About me</Heading>
           <p>
-            I’m Jelani, a computer science graduate from Rutgers University in New Brunswick, New
-            Jersey. I build software and study how AI agents make decisions.
-          </p>
-          <p className="lead">
-            I like finding the part of a problem a computer can check for itself.
+            I studied computer science at Rutgers University in New Brunswick, New Jersey. At
+            Georgetown, I worked on how to tell whether people support or oppose a policy from what
+            they write online.
           </p>
           <p>
-            Take course planning. A model can tell you why a class sounds interesting. I wanted my
-            advisor to walk the prerequisite graph and show you whether you could actually take it.
+            At Rutgers, I wanted to know when an AI advisor could be trusted. A course
+            recommendation might sound great, but can you actually take the class? I built an
+            advisor that checks your prerequisites before it suggests a schedule.
           </p>
           <p>
-            As a Rutgers resident assistant from August 2025 to December 2026, I helped students
-            find campus resources, organized programs and supported newer RAs. I learned to listen
-            first, especially when someone came to me with a problem they weren’t sure how to
-            describe.
+            From August 2025 to December 2026, I worked as a resident assistant, helping students
+            find campus resources, organizing programs and supporting new RAs.
           </p>
           <div className="actions">
             <Socials />
@@ -305,18 +264,13 @@ function About() {
       <section id="beyond" data-parent="about" className="wrap block split beyond">
         <div>
           <Heading>Off the clock</Heading>
-          <p className="lead">
-            On a climbing wall, a small shift in foot placement can change the whole route.
+          <p>
+            I spend my free time climbing, hiking and practicing calisthenics. I also coached other
+            students as a trainer with the Rutgers Calisthenics Club.
           </p>
           <p>
-            I love figuring out those moves, hiking a new trail and working toward the next
-            calisthenics skill. As a trainer with the Rutgers Calisthenics Club, I got to help other
-            people find a progression that worked for them.
-          </p>
-          <p>
-            My headphones get plenty of use, too.{' '}
-            <a className="ink-link" href="#music">
-              See what’s in my rotation ↓
+            <a className="ink-link rotation" href="#music">
+              My record shelf ↓
             </a>
           </p>
         </div>
