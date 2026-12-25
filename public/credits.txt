@@ -30,6 +30,63 @@ https://music.apple.com/us/album/feelings-mutual/1274598012?i=1274598328
 Playboi Carti — Fell in Luv
 https://music.apple.com/us/album/fell-in-luv-feat-bryson-tiller/1381553184?i=1381553481
 
+Additional cover art
+Each artist’s two alternate sleeves link to their Apple Music listings. These visual choices change the colors and sleeve on the site. They leave the recording and its thumbnail in the player unchanged.
+
+Ludwig van Beethoven — Symphony No. 9
+https://music.apple.com/us/album/beethoven-symphony-no-9/1440743071
+
+Ludwig van Beethoven — Symphonies Nos. 5 & 6
+https://music.apple.com/us/album/beethoven-symphony-nos-5-6/1440744257
+
+Vansire — Angel Youth
+https://music.apple.com/us/album/angel-youth/1624142275
+
+Vansire — Reflections and Reveries
+https://music.apple.com/us/album/reflections-and-reveries/1624140541
+
+Men I Trust — Oncle Jazz
+https://music.apple.com/us/album/oncle-jazz/1473993015
+
+Men I Trust — Untourable Album
+https://music.apple.com/us/album/untourable-album/1720804300
+
+Coldplay — Parachutes
+https://music.apple.com/us/album/parachutes/1122782080
+
+Coldplay — Mylo Xyloto
+https://music.apple.com/us/album/mylo-xyloto/726372830
+
+Frank Sinatra — Come Fly With Me
+https://music.apple.com/us/album/come-fly-with-me-remastered/725832249
+
+Frank Sinatra — In the Wee Small Hours
+https://music.apple.com/us/album/in-the-wee-small-hours/1440815019
+
+Gorillaz — Demon Days
+https://music.apple.com/us/album/demon-days/850571319
+
+Gorillaz — The Now Now
+https://music.apple.com/us/album/the-now-now/1387814084
+
+Destroy Lonely — If Looks Could Kill
+https://music.apple.com/us/album/if-looks-could-kill/1685923963
+
+Destroy Lonely — LOVE LASTS FOREVER
+https://music.apple.com/us/album/love-lasts-forever/1765381689
+
+Lil Uzi Vert — Lil Uzi Vert vs. the World
+https://music.apple.com/us/album/lil-uzi-vert-vs-the-world/1116298635
+
+Lil Uzi Vert — Eternal Atake
+https://music.apple.com/us/album/eternal-atake/1501843464
+
+Playboi Carti — Whole Lotta Red
+https://music.apple.com/us/album/whole-lotta-red/1546163603
+
+Playboi Carti — MUSIC
+https://music.apple.com/us/album/music/1802175271
+
 Photo book
 The gallery shows uncropped images. CSS frames the smaller prints and thumbnails with responsive crops. The Coldplay photo from Tampa, the Vansire waterside portrait and both Lil Uzi Vert photos have been converted from PNG to WebP. Creative Commons images and any adaptations remain under the licenses linked below.
 

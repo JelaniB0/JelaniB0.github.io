@@ -1,8 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useListening } from './Player'
 import Icon from './Icon'
+import useGallerySwipe from './useGallerySwipe'
 import { frames, leadPhoto, artistPhotos } from './photos'
-import { palettes, inks } from './palettes'
 import { tracks } from './tracks'
 
 export function Photo({ frame, eager = false, decorative = false }) {
@@ -38,7 +38,7 @@ export function BookLink() {
 
 // The tracklist's preview is deliberately passive. Only a section print opens a dialog.
 export function SleevePrint({ index, preview = false }) {
-  const { openBook } = useListening()
+  const { openBook, palettes } = useListening()
   const frame = leadPhoto(index)
   const track = tracks[index]
   const inside = (
@@ -46,7 +46,7 @@ export function SleevePrint({ index, preview = false }) {
       <Photo frame={frame} eager decorative />
       <span className="print-notes">
         <span className="inks">
-          {inks[index].map((color) => (
+          {palettes[index].inks.map((color) => (
             <i key={color} style={{ background: color }} />
           ))}
         </span>
@@ -101,34 +101,20 @@ export function PhotoStrip({ index }) {
 }
 
 export default function PhotoBook({ initial, close }) {
-  const { player } = useListening()
+  const { player, palettes } = useListening()
   const [position, select] = useState(initial)
   const frame = frames[position]
   const artist = tracks[frame.track]
   const active = player.playing && player.current === frame.track
   const dialog = useRef(null)
   const strip = useRef(null)
-  const touch = useRef(null)
+  const swipe = useGallerySwipe(step)
 
   useLayoutEffect(() => {
     const el = dialog.current
-    const photo = el.querySelector('.light-table')
-    // A one-finger swipe changes frames. Keep native fling handling from
-    // swallowing the next tap, while retaining pinch zoom on the image.
-    function swipe(event) {
-      if (!event.cancelable || event.touches.length !== 1 || !touch.current) return
-      const finger = event.touches[0]
-      if (Math.abs(finger.clientX - touch.current.x) > Math.abs(finger.clientY - touch.current.y)) {
-        event.preventDefault()
-      }
-    }
-    photo.addEventListener('touchmove', swipe, { passive: false })
     el.showModal()
     el.querySelector('.book-close').focus({ preventScroll: true })
-    return () => {
-      photo.removeEventListener('touchmove', swipe)
-      el.close()
-    }
+    return () => el.close()
   }, [])
 
   useLayoutEffect(() => {
@@ -206,24 +192,7 @@ export default function PhotoBook({ initial, close }) {
           </button>
         </div>
 
-        <div
-          className="light-table"
-          onPointerDown={(e) => {
-            if (!e.isPrimary || e.button !== 0) return
-            touch.current = { x: e.clientX, y: e.clientY }
-            e.currentTarget.setPointerCapture(e.pointerId)
-          }}
-          onPointerCancel={() => {
-            touch.current = null
-          }}
-          onPointerUp={(e) => {
-            if (!touch.current || !e.isPrimary) return
-            const dx = e.clientX - touch.current.x
-            const dy = e.clientY - touch.current.y
-            touch.current = null
-            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1)
-          }}
-        >
+        <div className="light-table" {...swipe}>
           <Photo key={frame.file} frame={frame} eager />
         </div>
 

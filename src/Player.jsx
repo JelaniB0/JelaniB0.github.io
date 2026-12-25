@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import Icon from './Icon'
-import { palettes } from './palettes'
 import { tracks, clock } from './tracks'
 
 export const Listening = createContext(null)
@@ -309,7 +308,7 @@ export function Sync() {
 }
 
 export default function Player() {
-  const { player, openQueue } = useListening()
+  const { player, openQueue, palettes } = useListening()
   const { playing, current, level, muted } = player
   const track = tracks[current]
   return (

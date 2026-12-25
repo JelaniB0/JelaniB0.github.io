@@ -1,5 +1,7 @@
 import React from 'react'
 const icons = {
+  check: 'M4 12.5 9 17.5 20 6.5',
+  swatches: 'M4 4h6v13a3 3 0 1 1-6 0V4Zm6 4 5-5 4 4-9 9m6-4h5v7H9M7 16v1',
   tiles: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   rows: 'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
   expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',

@@ -3,7 +3,8 @@ import { tracks, clock, total } from './tracks'
 import Icon from './Icon'
 import { BookLink, Photo } from './PhotoBook'
 import { leadPhoto } from './photos'
-import { palettes } from './palettes'
+import { jackets } from './palettes'
+import { ColorLink } from './ColorPicker'
 import { useListening, Sync, Waveform, useTime, Scrubber } from './Player'
 
 function IndexPlay({ track, close }) {
@@ -168,7 +169,7 @@ function TileProgress({ track }) {
 }
 
 function IndexRow({ track, close, preview, grid, bars }) {
-  const { player, chapter, openBook } = useListening()
+  const { player, chapter, openBook, palettes } = useListening()
   const loaded = track.index === player.current
   const active = loaded && player.playing
   const frame = leadPhoto(track.index)
@@ -316,6 +317,7 @@ export function TrackIndex({ close, preview }) {
       </ol>
       <div className="index-footer">
         <Sync />
+        {!close && <ColorLink label />}
         {close ? <span>Choose a section or play its song.</span> : <BookLink />}
       </div>
     </nav>
@@ -413,61 +415,80 @@ export function ChapterAudio({ index, detail = false }) {
 
 export default function Rotation({ Heading }) {
   const { player, openBook } = useListening()
-  const [photos, setPhotos] = React.useState(false)
+  const [view, setView] = useState('On rotation')
+  const photos = view === 'Artist photos'
+  const more = view === 'More albums'
   return (
     <section id="music" className="block">
       <Heading id="music">Record shelf</Heading>
       <p>
         Nine of my favorite artists across indie, rap, classical music and rock.{' '}
-        {photos
-          ? 'Pick a portrait to open the photo book.'
-          : 'Pick a record to hear it and jump to its section.'}
+        {more
+          ? 'Select an album to open it in Apple Music.'
+          : photos
+            ? 'Pick a portrait to open the photo book.'
+            : 'Pick a record to hear it and jump to its section.'}
       </p>
       <div className="filters shelf-views" role="group" aria-label="Browse the record shelf">
-        <button aria-pressed={!photos} onClick={() => setPhotos(false)}>
-          Album covers
-        </button>
-        <button aria-pressed={photos} onClick={() => setPhotos(true)}>
-          Artist photos
-        </button>
+        {['On rotation', 'More albums', 'Artist photos'].map((name) => (
+          <button key={name} aria-pressed={view === name} onClick={() => setView(name)}>
+            {name}
+          </button>
+        ))}
       </div>
-      <div className="crate">
-        {tracks.map((t) => {
-          const active = player.playing && t.index === player.current
-          return (
-            <button
-              key={t.section}
-              onClick={() =>
-                photos
-                  ? openBook(leadPhoto(t.index).index)
-                  : active
-                    ? player.toggle()
-                    : player.navigate(t.index, 'play')
-              }
-              aria-label={
-                photos
-                  ? 'View ' + t.name + ' in photo book'
-                  : active
-                    ? 'Pause ' + t.title
-                    : 'Play ' + t.title + ' and open ' + t.label
-              }
-            >
-              <span>
-                {photos ? (
-                  <Photo frame={leadPhoto(t.index)} decorative />
-                ) : (
-                  <img src={t.cover} alt="" loading="lazy" />
-                )}
-                <i>
-                  <Icon name={photos ? 'expand' : active ? 'pause' : 'play'} size={22} />
-                </i>
-              </span>
-              <strong>{t.name}</strong>
-              <small>{t.title}</small>
-            </button>
-          )
-        })}
-      </div>
+      {more ? (
+        <div className="crate companion-albums">
+          {tracks.map((track) =>
+            jackets[track.index].slice(1).map(({ title, cover, url }) => (
+              <a href={url} key={cover} target="_blank" rel="noreferrer">
+                <img loading="lazy" alt="" src={cover} />
+                <strong>
+                  {title} <Icon name="arrow" size={13} />
+                </strong>
+                <small>{track.name}</small>
+              </a>
+            )),
+          )}
+        </div>
+      ) : (
+        <div className="crate">
+          {tracks.map((t) => {
+            const active = player.playing && t.index === player.current
+            return (
+              <button
+                key={t.section}
+                onClick={() =>
+                  photos
+                    ? openBook(leadPhoto(t.index).index)
+                    : active
+                      ? player.toggle()
+                      : player.navigate(t.index, 'play')
+                }
+                aria-label={
+                  photos
+                    ? 'View ' + t.name + ' in photo book'
+                    : active
+                      ? 'Pause ' + t.title
+                      : 'Play ' + t.title + ' and open ' + t.label
+                }
+              >
+                <span>
+                  {photos ? (
+                    <Photo frame={leadPhoto(t.index)} decorative />
+                  ) : (
+                    <img src={t.cover} alt="" loading="lazy" />
+                  )}
+                  <i>
+                    <Icon name={photos ? 'expand' : active ? 'pause' : 'play'} size={22} />
+                  </i>
+                </span>
+                <strong>{t.name}</strong>
+                <small>{t.title}</small>
+              </button>
+            )
+          })}
+        </div>
+      )}
     </section>
   )
 }

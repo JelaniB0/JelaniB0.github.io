@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react'
-import { inks } from './palettes'
+import { useListening } from './Player'
 
 // A printed set of parallel curves at rest. While listening, bass and midrange
 // from the same playback graph bend the two exposed ends of the lines.
 export default function Grooves({ index, player }) {
   const canvas = useRef(null)
+  const palette = useListening().palettes[index].inks
   const { analyser, playing, muted, level } = player
   const audible = playing && !muted && level > 0
   useEffect(() => {
@@ -14,7 +15,6 @@ export default function Grooves({ index, player }) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const node = analyser.current
     const bins = node && new Uint8Array(node.frequencyBinCount)
-    const palette = inks[index]
     let width = 0,
       height = 0,
       visible = false,
@@ -105,6 +105,6 @@ export default function Grooves({ index, player }) {
       motion.removeEventListener('change', refresh)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [index, audible, analyser])
+  }, [palette, audible, analyser])
   return <canvas className="sound-lines" ref={canvas} aria-hidden="true" />
 }

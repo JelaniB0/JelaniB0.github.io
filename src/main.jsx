@@ -4,7 +4,9 @@ import '@fontsource-variable/geist'
 import './styles.css'
 import './sessions.css'
 import './colors.css'
-import { palettes } from './palettes'
+import './sleeves.css'
+import { jackets } from './palettes'
+import ColorPicker, { ColorLink } from './ColorPicker'
 import PhotoBook, { PhotoStrip } from './PhotoBook'
 import Cover from './Cover'
 import Rotation, { Tracklist, TrackIndex, ChapterAudio, Cue } from './Rotation'
@@ -115,6 +117,7 @@ function Heading({ children, id }) {
       <div className="chapter-label">
         <span>{track.number}</span>
         <h2>{children}</h2>
+        <ColorLink index={track.index} />
       </div>
       <PhotoStrip index={track.index} />
       <ChapterAudio index={track.index} />
@@ -355,6 +358,13 @@ function App() {
   const [queue, showQueue] = useState(false)
   const [book, openBook] = useState(null)
   const [preview, setPreview] = useState(null)
+  const [picking, openColors] = useState(null)
+  // Color choices live for this visit. They never change the audio queue.
+  const [choices, setChoices] = useState(() => tracks.map(() => 0))
+  const palettes = jackets.map((row, i) => row[choices[i]].palette)
+  function choose(index, option) {
+    setChoices((old) => old.map((choice, i) => (i === index ? option : choice)))
+  }
   const study = [...research, ...projects].find((s) => '#' + s.id === hash)
   const visible = useChapter()
   const chapter = study ? (research.includes(study) ? 1 : 2) : visible
@@ -387,18 +397,18 @@ function App() {
   }
   const player = usePlayer(chapter, jump)
   const peek = chapter === 0 && !compact && book == null && !queue ? preview : null
-  const theme = peek ?? player.current
+  const theme = palettes[picking ?? peek ?? player.current]
   useLayoutEffect(() => {
-    const palette = palettes[theme]
-    for (const [name, value] of Object.entries(palette.vars)) {
+    for (const [name, value] of Object.entries(theme.vars)) {
       document.documentElement.style.setProperty(name, value)
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.paper)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.paper)
   }, [theme])
   useEffect(() => {
     const change = () => {
       showQueue(false)
       openBook(null)
+      openColors(null)
       setHash(location.hash)
     }
     window.addEventListener('hashchange', change)
@@ -407,7 +417,16 @@ function App() {
   }, [])
   return (
     <Listening.Provider
-      value={{ chapter, player, compact, openQueue: () => showQueue(true), openBook }}
+      value={{
+        chapter,
+        player,
+        compact,
+        openQueue: () => showQueue(true),
+        openBook,
+        palettes,
+        choices,
+        openColors,
+      }}
     >
       <a href="#home" className="skip">
         Skip to content
@@ -433,6 +452,9 @@ function App() {
       </main>
       <Footer />
       <Player />
+      {picking !== null && (
+        <ColorPicker index={picking} choose={choose} close={() => openColors(null)} />
+      )}
       {book !== null && <PhotoBook initial={book} close={() => openBook(null)} />}
       {queue && <Tracklist close={() => showQueue(false)} />}
       {study && (

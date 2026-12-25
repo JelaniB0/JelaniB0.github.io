@@ -14,9 +14,17 @@ Use Node 22.12 or newer. Run `npm ci` and `npm run dev` for development. To test
 - Use the player to seek, skip, pause or reopen the tracklist. Click the sleeve to flip it or the vinyl to play. A swipe or left and right arrow keys on the sleeve move between sections.
 - Timecodes beside papers, projects, jobs and documents start playback at the corresponding markers on each waveform. Opening an article leaves the player mounted.
 
+## Cover colors
+
+Open **Cover colors** below the tracklist or select the stack of albums beside a chapter heading. Each artist has three covers. Choose one to change that song’s gradient, sleeve, turntable and player colors. The first cover restores the original colors. Your selections last until reload.
+
+Use the arrows or swipe across the artwork to switch artists. Browsing keeps playback and your reading position intact. The player thumbnail always shows the source release. On the home page, flip the portrait to see the chosen sleeve.
+
+**More albums** on the record shelf links to the 18 additional releases on Apple Music. The site only plays the original nine supplied files.
+
 ## Photo book and motion
 
-Hover over a track or focus it with the keyboard to preview its palette and artist beside the vinyl. The bottom player keeps the colors of the queued song. Select a photo below a section heading or on the sleeve to open it at full size. The record shelf switches between album covers and portraits.
+Hover over a track or focus it with the keyboard to preview its palette and artist beside the vinyl. The bottom player keeps the colors of the queued song. Select a photo below a section heading or on the sleeve to open it at full size. The record shelf also has an artist photo view.
 
 **Photo book** opens the gallery. Use the arrow keys, swipe, or select a thumbnail to browse the 25 images. Browsing leaves playback alone. Use the song button to listen and Escape to return to the page.
 
@@ -34,7 +42,7 @@ The images live in `public/artists/`. The photo captions, focus points and sourc
 
 ## Recordings
 
-`src/tracks.js` lists each section, artist, artwork and catalog link. The paper, sleeve, player, control and groove colors in `src/palettes.js` follow the same track order. Monochrome artwork borrows accent colors from the portraits and stage lights. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
+`src/tracks.js` lists each section, artist, artwork and catalog link. In `src/palettes.js`, each row holds the source palette and two alternate jackets for one track. Their cover images live in `public/sleeves/`. The last four inks supply the printed lines and the gradients in `src/sleeves.css`. Monochrome artwork borrows accent colors from the portraits and stage lights. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
 
 `src/Rotation.jsx` renders the index, section players, record shelf and cues. `src/Player.jsx` controls a shared audio element. It remembers positions during a visit, softens transitions and balances loudness in browsers with Web Audio. The original MP3s are unchanged. Everything in `public/` is publicly accessible. Album art and catalog credits are in `public/credits.txt`.
 

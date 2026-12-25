@@ -3,6 +3,8 @@ import portrait from '../websiteimg.png'
 import { tracks } from './tracks'
 import Icon from './Icon'
 import Grooves from './Grooves'
+import { useListening } from './Player'
+import { jackets } from './palettes'
 import { SleevePrint } from './PhotoBook'
 
 export function Mark() {
@@ -232,6 +234,8 @@ export function Record({ index, browse, player, preview }) {
   const home = index === 0
   // Keep the portrait on the front when auditioning songs in the index.
   const disc = home ? player.current : index
+  const choice = useListening().choices[disc]
+  const sleeve = jackets[disc][choice]
   const showPrint = !home || disc !== 0
   const step = (d) => browse((index + d + tracks.length) % tracks.length)
   return (
@@ -278,12 +282,12 @@ export function Record({ index, browse, player, preview }) {
               {home ? (
                 <Portrait />
               ) : (
-                <img draggable="false" src={track.cover} alt={track.album + ' cover'} />
+                <img draggable="false" src={sleeve.cover} alt={sleeve.title + ' cover'} />
               )}
             </span>
             <span className="face reverse">
               {home ? (
-                <img alt="" src={tracks[disc].cover} draggable="false" />
+                <img alt="" src={sleeve.cover} draggable="false" />
               ) : (
                 <Reverse track={track} />
               )}
