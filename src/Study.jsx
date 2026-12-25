@@ -188,7 +188,7 @@ function Publication() {
     </>
   )
 }
-export default function Study({ item, close, change }) {
+export default function Study({ item, close, change, player }) {
   const ref = useRef()
   const collection = research.includes(item) ? research : projects
   const index = collection.indexOf(item)
@@ -220,6 +220,11 @@ export default function Study({ item, close, change }) {
             {collection === research ? 'Research' : 'Projects'} · {index + 1}/{collection.length}
           </div>
           <div className="turn-page">
+            {player.playing && (
+              <button aria-label="Pause music" onClick={() => player.toggle()}>
+                <Icon name="pause" size={16} />
+              </button>
+            )}
             <button
               aria-label={'Previous — ' + workTitles[previous.id]}
               onClick={() => change(previous)}

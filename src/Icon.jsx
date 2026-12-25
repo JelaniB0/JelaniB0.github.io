@@ -1,5 +1,12 @@
 import React from 'react'
 const icons = {
+  flip: 'M20 9a8.5 8.5 0 1 0 .2 5M20 3v6h-6',
+  list: 'M3 5h18M3 12h11M3 19h8M18 12v8l5-4z',
+  speaker: 'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+  muted: 'M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6',
+  repeat: 'M18 2l3 3-3 3M21 5H7Q3 5 3 9v2M6 22l-3-3 3-3M3 19h14q4 0 4-4v-2',
+  folder: 'M2 7V5q0-1 1-1h6l2.5 3H21q1 0 1 1v11q0 1-1 1H3q-1 0-1-1ZM9 13.5h6M12 10.5v6.0',
+  sound: 'M3 11v3m4-7v10m5-14v18m5-14v10m4-6v3',
   arrow: 'M5 19 19 5M5 5h14v14',
   down: 'M12 3v18m-7-7 7 7 7-7',
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
@@ -17,6 +24,18 @@ const icons = {
 }
 export default function Icon({ name, size = 18 }) {
   const attrs = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true }
+  if (name === 'play' || name === 'pause')
+    return (
+      <svg {...attrs} fill="currentColor">
+        <path
+          d={
+            name === 'play'
+              ? 'M6 3.8a1 1 0 0 1 1.5-.87l14 8.2a1 1 0 0 1 0 1.74l-14 8.2A1 1 0 0 1 6 20.2z'
+              : 'M5 3.5h5v17H5zm9 0h5v17h-5z'
+          }
+        />
+      </svg>
+    )
   if (name === 'github')
     return (
       <svg {...attrs} fill="currentColor">

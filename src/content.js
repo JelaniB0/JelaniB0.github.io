@@ -253,54 +253,6 @@ export const skills = [
   ['Developer tools', 'Git, Linux, Jenkins, Bitbucket, Jira, Confluence, Claude Code, Codex, Kiro'],
 ]
 
-// Sleeve artwork and canonical album links from the Apple Music catalog.
-export const artists = [
-  [
-    'Men I Trust',
-    'Oncle Jazz',
-    'oncle-jazz',
-    'https://music.apple.com/us/album/oncle-jazz/1473993015',
-  ],
-  [
-    'Vansire',
-    'Angel Youth',
-    'angel-youth',
-    'https://music.apple.com/us/album/angel-youth/1624142275',
-  ],
-  ['Playboi Carti', 'Die Lit', 'die-lit', 'https://music.apple.com/us/album/die-lit/1381553184'],
-  [
-    'Destroy Lonely',
-    'If Looks Could Kill',
-    'if-looks-could-kill',
-    'https://music.apple.com/us/album/if-looks-could-kill/1685923963',
-  ],
-  [
-    'Lil Uzi Vert',
-    'Luv Is Rage 2',
-    'luv-is-rage-2',
-    'https://music.apple.com/us/album/luv-is-rage-2/1274598012',
-  ],
-  [
-    'Coldplay',
-    'Parachutes',
-    'parachutes',
-    'https://music.apple.com/us/album/parachutes/1122782080',
-  ],
-  ['Gorillaz', 'Demon Days', 'demon-days', 'https://music.apple.com/us/album/demon-days/850571319'],
-  [
-    'Frank Sinatra',
-    'Come Fly With Me',
-    'come-fly-with-me',
-    'https://music.apple.com/us/album/come-fly-with-me-remastered/725832249',
-  ],
-  [
-    'Beethoven',
-    'Beethoven: Symphony No. 9',
-    'symphony-9',
-    'https://music.apple.com/us/album/beethoven-symphony-no-9/1440743071',
-  ],
-].map(([name, title, slug, url]) => ({ name, title, cover: './sleeves/' + slug + '.jpg', url }))
-
 export const workTitles = {
   routing: 'Difficulty-aware LLM routing',
   advising: 'Rutgers CS course advisor',

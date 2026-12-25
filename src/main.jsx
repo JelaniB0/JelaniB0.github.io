@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import './styles.css'
 import Cover from './Cover'
-import Rotation from './Rotation'
+import Rotation, { Tracklist } from './Rotation'
+import { tracks } from './tracks'
+import { Mark, Record } from './Record'
+import Player, { usePlayer } from './Player'
 import { workTitles } from './content'
 import Icon from './Icon'
 import Study from './Study'
@@ -34,19 +37,7 @@ function HomeLink() {
   }, [])
   return (
     <a href="#home" className="logo" aria-label={'Home. New Jersey, ' + time}>
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        fill="none"
-        strokeWidth="1.5"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <ellipse cx="12" cy="12" rx="4.5" ry="10" />
-        <path d="M2 12h20M4 6.2Q12 10 20 6.2M4 17.8Q12 14 20 17.8" />
-      </svg>
+      <Mark />
       <span>
         New Jersey <time>{time}</time>
       </span>
@@ -65,16 +56,14 @@ function Socials() {
     </div>
   )
 }
-function Header() {
+function Header({ current }) {
   const [open, toggle] = useState(false)
-  const [atTop, setAtTop] = useState(window.scrollY < 64)
-  const [current, setCurrent] = useState('home')
   const menu = useRef()
   useEffect(() => {
     if (!open) return
     document.querySelector('#nav a').focus()
     function dismiss(e) {
-      if (!e.target.closest('.mast')) toggle(false)
+      if (!e.target.closest('.mast-inner')) toggle(false)
     }
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
@@ -83,76 +72,90 @@ function Header() {
       document.removeEventListener('focusin', dismiss)
     }
   }, [open])
-  useEffect(() => {
-    const anchors = [...document.querySelectorAll('main > section, footer')]
-    function track() {
-      setAtTop(window.scrollY < 64)
-      const active = anchors
-        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.32)
-        .pop()
-      setCurrent(active?.dataset.parent || active?.id || 'home')
-    }
-    track()
-    window.addEventListener('scroll', track, { passive: true })
-    return () => window.removeEventListener('scroll', track)
-  }, [])
   return (
-    <header
-      className={atTop ? 'mast' : 'mast scrolled'}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          toggle(false)
-          menu.current.focus()
-        }
-      }}
-      onClick={(e) => {
-        if (e.target.closest('a')) toggle(false)
-      }}
-    >
-      <div className="wrap bar">
-        <HomeLink />
-        <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
-          {sections.map((s) => (
-            <a
-              key={s}
-              aria-current={current === s.toLowerCase() ? 'location' : undefined}
-              href={'#' + s.toLowerCase()}
-            >
-              {s}
+    <header className="mast">
+      <div
+        className="mast-inner"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            toggle(false)
+            menu.current.focus()
+          }
+        }}
+        onClick={(e) => {
+          if (e.target.closest('a')) toggle(false)
+        }}
+      >
+        <div className="wrap bar">
+          <HomeLink />
+          <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
+            {sections.map((s) => (
+              <a
+                key={s}
+                aria-current={current === s.toLowerCase() ? 'location' : undefined}
+                href={'#' + s.toLowerCase()}
+              >
+                {s}
+              </a>
+            ))}
+          </nav>
+          <div className="tools">
+            <a className="contact" href="#contact">
+              Contact <Icon name="arrow" size={16} />
             </a>
-          ))}
-        </nav>
-        <div className="tools">
-          <a className="contact" href="#contact">
-            Contact <Icon name="arrow" size={16} />
-          </a>
-          <button
-            className="burger"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-controls="nav"
-            aria-expanded={open}
-            ref={menu}
-            onClick={() => toggle(!open)}
-          >
-            <Icon name={open ? 'close' : 'menu'} size={24} />
-          </button>
+            <button
+              className="burger"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-controls="nav"
+              aria-expanded={open}
+              ref={menu}
+              onClick={() => toggle(!open)}
+            >
+              <Icon name={open ? 'close' : 'menu'} size={24} />
+            </button>
+          </div>
         </div>
       </div>
     </header>
   )
 }
-function Heading({ children }) {
-  return <h2 className="heading">{children}</h2>
+function Heading({ children, id }) {
+  const track = tracks.find((t) => t.section === id)
+  return (
+    <div className="section-head">
+      <h2 className="heading">{children}</h2>
+      <a
+        className="pairing"
+        href={track.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={track.title + ' by ' + track.name + ' on Apple Music'}
+      >
+        <img loading="lazy" width="32" height="32" src={track.cover} alt="" />
+        <span>
+          {track.title} · {track.name}
+        </span>
+        <Icon name="arrow" size={14} />
+      </a>
+    </div>
+  )
 }
 function Work({ items, id, children }) {
   return (
-    <section id={id} className="wrap block work">
-      <Heading>{children}</Heading>
+    <section id={id} className="block work">
+      <Heading id={id}>{children}</Heading>
       <div className="work-list">
         {items.map((item) => (
           <a className="entry" key={item.id} href={'#' + item.id}>
-            <h3>{workTitles[item.id]}</h3>
-            <span>{item.type}</span>
+            <div>
+              <span>{item.type}</span>
+              <h3>{workTitles[item.id]}</h3>
+              <p>
+                {item.id === 'stance'
+                  ? 'How views on four firearm policies differ across Reddit, Bluesky and Truth Social.'
+                  : item.summary}
+              </p>
+            </div>
             <Icon name="arrow" size={21} />
           </a>
         ))}
@@ -162,8 +165,8 @@ function Work({ items, id, children }) {
 }
 function Experience() {
   return (
-    <section id="experience" className="wrap block">
-      <Heading>Experience</Heading>
+    <section id="experience" className="block">
+      <Heading id="experience">Experience</Heading>
       {roles.map(([org, role, date, place, text, tools]) => (
         <article className="role" key={org}>
           <div>
@@ -197,9 +200,9 @@ function Education() {
   const groups = Object.keys(coursework)
   const [category, select] = useState(groups[0])
   return (
-    <section id="education" data-parent="about" className="wrap block split">
+    <section id="education" data-parent="about" className="block split">
       <div>
-        <Heading>Education</Heading>
+        <Heading id="education">Education</Heading>
         <h3>Rutgers University–New Brunswick</h3>
         <p>
           B.S. in Computer Science
@@ -232,8 +235,8 @@ function Education() {
 function About() {
   return (
     <>
-      <section id="about" className="wrap block about">
-        <Heading>About me</Heading>
+      <section id="about" className="block about">
+        <Heading id="about">About me</Heading>
         <div>
           <p>
             I studied computer science at Rutgers University in New Brunswick, New Jersey. At
@@ -261,16 +264,16 @@ function About() {
         </div>
       </section>
       <Education />
-      <section id="beyond" data-parent="about" className="wrap block split beyond">
+      <section id="beyond" data-parent="about" className="block split beyond">
         <div>
-          <Heading>Off the clock</Heading>
+          <Heading id="beyond">Off the clock</Heading>
           <p>
             I spend my free time climbing, hiking and practicing calisthenics. I also coached other
             students as a trainer with the Rutgers Calisthenics Club.
           </p>
           <p>
             <a className="ink-link rotation" href="#music">
-              My record shelf ↓
+              On rotation ↓
             </a>
           </p>
         </div>
@@ -281,8 +284,8 @@ function About() {
 }
 function Documents() {
   return (
-    <section id="documents" className="wrap block">
-      <Heading>Documents</Heading>
+    <section id="documents" className="block">
+      <Heading id="documents">Documents</Heading>
       {files.map((doc) => (
         <article className="file" key={doc.file}>
           <Icon name="file" size={30} />
@@ -323,11 +326,70 @@ function Footer() {
     </footer>
   )
 }
+function useChapter() {
+  const [chapter, setChapter] = useState(0)
+  useEffect(() => {
+    const sections = tracks.map((t) => document.getElementById(t.section))
+    const header = document.querySelector('.mast')
+    const player = document.querySelector('.player')
+    let raf = 0
+    function update() {
+      raf = 0
+      const line =
+        header.offsetHeight + (innerHeight - player.offsetHeight - header.offsetHeight) * 0.42
+      const i = sections.findLastIndex((s) => s.getBoundingClientRect().top <= line)
+      setChapter(
+        window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+          ? tracks.length - 1
+          : Math.max(0, i),
+      )
+    }
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    const observer = new ResizeObserver(schedule)
+    observer.observe(document.body)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    update()
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+  return chapter
+}
+
 function App() {
+  const chapter = useChapter()
+  const [selection, select] = useState(null)
+  const [queue, showQueue] = useState(false)
+  const featured = selection?.chapter === chapter ? selection.index : chapter
+  const player = usePlayer(chapter)
+  const anchor = tracks[chapter].section
+  useEffect(() => {
+    select((value) => (value?.chapter === chapter ? value : null))
+  }, [chapter])
+  function browse(index) {
+    select({ index, chapter })
+  }
+  function selectFromList(index) {
+    if (matchMedia('(max-width: 850px)').matches) {
+      document.getElementById('home').scrollIntoView({ behavior: 'instant' })
+      select({ index, chapter: 0 })
+      return
+    }
+    browse(index)
+  }
   const [hash, setHash] = useState(location.hash)
   const study = [...research, ...projects].find((s) => '#' + s.id === hash)
   useEffect(() => {
-    const change = () => setHash(location.hash)
+    const change = () => {
+      showQueue(false)
+      setHash(location.hash)
+    }
     window.addEventListener('hashchange', change)
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
     return () => window.removeEventListener('hashchange', change)
@@ -337,24 +399,39 @@ function App() {
       <a href="#home" className="skip">
         Skip to content
       </a>
-      <Header />
-      <main>
+      <Header current={['education', 'beyond'].includes(anchor) ? 'about' : anchor} />
+      <main id="home" className="wrap layout">
         <Cover />
-        <Work id="research" items={research}>
-          Research
-        </Work>
-        <Work id="projects" items={projects}>
-          Projects
-        </Work>
-        <Experience />
-        <About />
-        <Rotation />
-        <Documents />
+        <aside aria-label="Featured record" className="stage">
+          <Record index={featured} browse={browse} player={player} />
+        </aside>
+        <div className="notes">
+          <Work id="research" items={research}>
+            Research
+          </Work>
+          <Work id="projects" items={projects}>
+            Projects
+          </Work>
+          <Experience />
+          <About />
+          <Rotation Heading={Heading} player={player} featured={featured} browse={selectFromList} />
+          <Documents />
+        </div>
       </main>
       <Footer />
+      <Player player={player} openQueue={() => showQueue(true)} />
+      {queue && (
+        <Tracklist
+          close={() => showQueue(false)}
+          player={player}
+          featured={featured}
+          browse={selectFromList}
+        />
+      )}
       {study && (
         <Study
           key={study.id}
+          player={player}
           item={study}
           change={(next) => {
             history.replaceState(null, '', '#' + next.id)
