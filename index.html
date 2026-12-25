@@ -1,245 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jelani Beaugris</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-logo">JB<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#blog">Blog</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#socials">Socials</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-tag">CS @ Rutgers · Research · ML/AI</div>
-      <h1 class="hero-name">
-        Jelani<br>
-        <span class="accent">Beaugris</span>
-      </h1>
-      <p class="hero-subtitle">
-        Learning more about the wonders of AI and how it intertwines with our world today.
-        Incoming SWE intern at ADP. Current Undergraduate Researcher at Rutgers in Agentic AI & Preference Elicitation. Current RA at Rutgers. Previous Research intern at Georgetown.
-      </p>
-      <div class="hero-cta">
-        <a href="#research" class="btn btn-primary">View My Work</a>
-        <a href="#about" class="btn btn-ghost">About Me</a>
-      </div>
-    </div>
-     <div class="hero-image">
-    <img src="secondiwebimg.jpg" alt="Jelani Beaugris">
-  </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="about-visual">
-      <div class="about-photo-frame">
-        <img src="websiteimg.png" alt="Jelani Beaugris">
-      </div>
-      <div class="about-corner"></div>
-      <div class="about-stats">
-        <div class="stat-box"><div class="stat-number">2</div><div class="stat-label">Research Roles</div></div>
-        <div class="stat-box"><div class="stat-number">3+</div><div class="stat-label">Projects</div></div>
-        <div class="stat-box"><div class="stat-number">ML</div><div class="stat-label">Focus Area</div></div>
-        <div class="stat-box"><div class="stat-number">ML/Agentic AI</div><div class="stat-label">Specialty</div></div>
-      </div>
-    </div>
-
-    <div class="about-text">
-      <div class="section-label">About Me</div>
-      <h2 class="section-title">Builder.<br>Researcher.<br>Problem Solver.</h2>
-      <p>I'm a <strong>Computer Science major at Rutgers University</strong> with a focus on machine learning and its applications to real-world problems, as well as how AI can be applied to solve complex challenges.</p>
-      <p>Currently I'm a <strong>Research Intern and Resident Assistant at Rutgers University-New Brunswick</strong>. In my research role, I'm working on eliciting course preferences from users using AI agents and benchmarking methods to figure out best performing strategies.</p>
-      <p>Outside of research, I'm always building something or enhancing my skills and knowledge. In terms of hobbies, I enjoy calisthenics, listening to music, and learning more about our world in general.</p>
-      <a href="#research" class="btn btn-primary" style="margin-top: 12px; display: inline-block;">See My Research →</a>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- RESEARCH -->
-  <section id="research" style="max-width:1200px; margin:0 auto;">
-    <div class="section-label">Work</div>
-    <h2 class="section-title">Research & Projects</h2>
-    <div class="projects-grid">
-      <a href="https://github.com/JelaniB0" target="_blank" class="project-card">
-        <div class="project-tag">Agentic AI · Preference Elicitation</div>
-        <div class="project-title">Course Recommender System via AI Agents</div>
-        <div class="project-desc">Utilized microsoft's agent framework to build a course recommender system. Researching how to effectively elicit preferences from users using AI agents and figuring out the limitations of current approaches.</div>
-        <div class="project-footer">
-          <div class="project-chips"><span class="chip">Python</span><span class="chip">Microsoft Agent Framework</span><span class="chip">RAG</span></div><span class="chip">ChromaDB</span>
-          <span class="arrow-link">View</span>
-        </div>
-      </a>
-      <div class="project-card">
-        <div class="project-tag">NLP · Policy</div>
-        <div class="project-title">Gun Policy Stance Detection using Machine Learning and Deep Learning</div>
-        <div class="project-desc">Fine-tuned BERT and LLaMA models to detect stance in YouTube comments at scale. Applied to large datasets for gun policy research at Georgetown.</div>
-        <div class="project-footer">
-          <div class="project-chips"><span class="chip">Python</span><span class="chip">BERT</span><span class="chip">LLaMA</span></div><span class="chip">Scikit-Learn</span><span class="chip">Matplotlib</span>
-          <span class="arrow-link">View</span>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-tag">Data Collection · Data Analysis · Classic ML · DL</div>
-        <div class="project-title">Meta Threads Web Scraper</div>
-        <div class="project-desc">Built a web scraper to collect data from Meta Threads. Applied NLP and ML techniques to analyze the collected data and extract insights.</div>
-        <div class="project-footer">
-          <div class="project-chips"><span class="chip">BeautifulSoup</span><span class="chip">Selenium</span></div>
-          <span class="arrow-link">View</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- BLOG -->
-  <section id="blog" style="max-width:1200px; margin:0 auto;">
-    <div class="section-label">Writing</div>
-    <h2 class="section-title">Blog</h2>
-    <div class="blog-grid">
-      <a href="blog/post-1.html" class="blog-card full-cover-card">
-        <img src="blog1.jpg" alt="Code on laptop" class="cover-image">
-        <div class="cover-text">
-          <div class="blog-meta">February 24, 2025 · 5 MIN READ</div>
-          <div class="blog-title">First Blog!</div>
-          <div class="blog-excerpt">Who am I? What do I do? My motivations, and why CS.</div>
-        </div>
-    </a>
-      <a href="blog/post-2.html" class="blog-card">
-        <div class="blog-img"><span>COMING SOON</span></div>
-        <div class="blog-body">
-          <div class="blog-meta">Date · X min read</div>
-          <div class="blog-title">TBD Title</div>
-          <div class="blog-excerpt">N/A</div>
-        </div>
-      </a>
-      <a href="blog/post-3.html" class="blog-card">
-        <div class="blog-img"><span>COMING SOON</span></div>
-        <div class="blog-body">
-          <div class="blog-meta">Date · X min read</div>
-          <div class="blog-title">TBD Title</div>
-          <div class="blog-excerpt">N/A</div>
-        </div>
-      </a>
-    </div>
-    <div class="blog-note">
-      <strong>Blog:</strong> Hi! My blogs will be on several different topics, not all technical. I hope you can learn more about me through my experiences!
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- RESUME -->
-  <section id="resume" style="max-width:800px; margin:0 auto;">
-    <div class="section-label">Experience</div>
-    <h2 class="section-title">Resume</h2>
-    <div class="resume-section">
-      <div class="resume-section-title">Education</div>
-      <div class="resume-entry">
-        <div><div class="resume-role">B.S. Computer Science</div><div class="resume-place">Rutgers University</div></div>
-        <div class="resume-date">Expected 2027</div>
-      </div>
-    </div>
-    <div class="resume-section">
-      <div class="resume-section-title">Experience</div>
-      <div class="resume-entry">
-        <div><div class="resume-role">Undergraduate Agentic AI and Preference Elicitation Researcher</div><div class="resume-place">Rutgers University</div></div>
-        <div class="resume-date">November 2025 – Present</div>
-        <ul class="resume-bullets">
-          <li>Developed a multi-agent AI pipeline (Orchestrator, Parser, Planning, Data) using Microsoft’s Agent Framework to
-elicit course preferences from students and generate personalized ranked CS course recommendations</li>
-          <li>Implemented RAG-based semantic search using ChromaDB and OpenAI text embeddings to index and retrieve
-Rutgers CS course data, enabling natural language queries against a vector database</li>
-        </ul>
-      </div>
-      <div class="resume-entry">
-        <div><div class="resume-role">Machine Learning Research Intern</div><div class="resume-place">Georgetown University</div></div>
-        <div class="resume-date">June 2025 – August 2025</div>
-        <ul class="resume-bullets">
-          <li>Fine-tuned BERT and LLaMA models for stance detection in YouTube comments</li>
-          <li>Built data pipelines for large-scale policy research datasets</li>
-        </ul>
-      </div>
-    </div>
-    <div class="resume-section">
-      <div class="resume-section-title">Skills</div>
-      <div class="project-chips" style="justify-content: flex-start; gap: 8px;">
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">Python</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">PyTorch</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">BERT / LLaMa</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">JavaScript</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">Selenium</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">BeautifulSoup</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">Scikit-Learn</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">Pandas</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">Matplotlib</span>
-        <span class="chip" style="font-size:0.75rem; padding:6px 14px;">HTML/CSS</span>
-      </div>
-    </div>
-    <a href="jelaniresume.pdf" target="_blank" class="btn btn-primary resume-download">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      Download Full Resume (PDF)
-    </a>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- SOCIALS -->
-  <section id="socials" style="max-width:800px; margin:0 auto;">
-    <div class="section-label">Connect</div>
-    <h2 class="section-title">Find Me Online</h2>
-    <div class="socials-grid">
-      <a href="mailto:jb2154@scarletmail.rutgers.edu" class="social-card">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" style="fill:none; stroke:var(--blue-light); stroke-width:2"/></svg>
-        </div>
-        <div><div class="social-name">Email</div><div class="social-handle">jb2154@scarletmail</div></div>
-      </a>
-      <a href="https://github.com/JelaniB0" target="_blank" class="social-card">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" style="fill:none; stroke:var(--blue-light); stroke-width:2; stroke-linecap:round"/></svg>
-        </div>
-        <div><div class="social-name">GitHub</div><div class="social-handle">@JelaniB0</div></div>
-      </a>
-      <a href="https://linkedin.com/in/jelanibeaugris" target="_blank" class="social-card">
-        <div class="social-icon">
-          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" style="fill:none;stroke:var(--blue-light);stroke-width:2;stroke-linecap:round"/><circle cx="4" cy="4" r="2" style="fill:none;stroke:var(--blue-light);stroke-width:2"/></svg>
-        </div>
-        <div><div class="social-name">LinkedIn</div><div class="social-handle">jelanibeaugris</div></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2025 Jelani Beaugris — Built from scratch</p>
-    <div class="footer-dot"></div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta
+      name="description"
+      content="Jelani Beaugris, software engineer and AI researcher in New Jersey. Explore research on AI agents, language model routing and applied machine learning at Rutgers and Georgetown."
+    />
+    <title>Jelani Beaugris | Software Engineer &amp; AI Researcher</title>
+    <link rel="canonical" href="https://jelanib0.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://jelanib0.github.io/" />
+    <meta property="og:title" content="Jelani Beaugris | Software Engineer &amp; AI Researcher" />
+    <meta
+      property="og:description"
+      content="Research on agentic AI, machine learning and language model routing, plus engineering projects and publications."
+    />
+    <meta property="og:image" content="https://jelanib0.github.io/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Jelani Beaugris, software engineer and AI researcher. A portrait on a record sleeve and a nine-song collection."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://jelanib0.github.io/#jelani",
+            "name": "Jelani Beaugris",
+            "jobTitle": "Software Engineer & AI Researcher",
+            "url": "https://jelanib0.github.io/",
+            "sameAs": [
+              "https://github.com/JelaniB0",
+              "https://www.linkedin.com/in/jelanibeaugris/"
+            ],
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Rutgers University–New Brunswick"
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Bachelor of Science in Computer Science"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Using Stance Detection Models to Improve Our Understanding of the Firearm Policy Debate on Social Media",
+            "url": "https://doi.org/10.1109/ICDMW69685.2025.00365",
+            "datePublished": "2025",
+            "author": { "@id": "https://jelanib0.github.io/#jelani" },
+            "isPartOf": {
+              "@type": "CreativeWork",
+              "name": "2025 IEEE International Conference on Data Mining Workshops (ICDMW)"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-BGXHstPm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-c5mHPZ9h.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      >Jelani Beaugris, Software Engineer &amp; AI Researcher.
+      <a href="./documents/jelani-beaugris-resume.pdf">View résumé</a> or
+      <a href="mailto:j.e.beaugris@gmail.com">contact me</a>.</noscript
+    >
+  </body>
 </html>
