@@ -1,34 +1,212 @@
 On rotation — credits and open-source licenses
 
 Recordings and artwork
-Jelani Beaugris supplied the nine audio files. Recordings, compositions and artwork belong to their respective rights holders. Cover art and links come from Apple Music. Linked releases may differ from the versions playing on the site.
+Jelani Beaugris supplied the nine audio files. Recordings, compositions and artwork belong to their respective rights holders. Cover art was sourced from Apple Music. Song and album titles link to Spotify. Linked releases may differ from the versions playing on the site.
 
 Ludwig van Beethoven — Für Elise
-https://music.apple.com/us/album/f%C3%BCr-elise-bagatelle-in-a-minor-woo-59/1484954456?i=1484954465
+https://open.spotify.com/track/2xxQhZKBuWyro7RLOvdmhx
 
 Vansire — Metamodernity
-https://music.apple.com/us/album/metamodernity/1624143006?i=1624143007
+https://open.spotify.com/track/4RGWHfQeJftd5XrP8JUgFj
 
 Men I Trust — Seven
-https://music.apple.com/us/album/seven/1720792668?i=1720792669
+https://open.spotify.com/track/5QvditjxADt1HMKPgaMjJm
 
 Coldplay — Viva La Vida
-https://music.apple.com/us/album/viva-la-vida/1122773394?i=1122773680
+https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b
 
 Frank Sinatra — My Way
-https://music.apple.com/us/album/my-way/1443456452?i=1443456629
+https://open.spotify.com/track/2YkIDPL5lGhRhomCq4S2RO
 
 Gorillaz — On Melancholy Hill
-https://music.apple.com/us/album/on-melancholy-hill/850569437?i=850569480
+https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3
 
 Destroy Lonely — CRYSTLCSTLES
-https://music.apple.com/us/album/crystlcstles/1677446690?i=1677447008
+https://open.spotify.com/track/18Xl6EeHQeowQAvQFtpaUC
 
 Lil Uzi Vert — Feelings Mutual
-https://music.apple.com/us/album/feelings-mutual/1274598012?i=1274598328
+https://open.spotify.com/track/5Y3Tj0wJhKAaPbwWxXxZGS
 
 Playboi Carti — Fell in Luv
-https://music.apple.com/us/album/fell-in-luv-feat-bryson-tiller/1381553184?i=1381553481
+https://open.spotify.com/track/1s9DTymg5UQrdorZf43JQm
+
+Additional cover art
+The record shelf pairs each song with two more releases by the artist.
+
+Ludwig van Beethoven — Symphony No. 9
+https://open.spotify.com/album/745OTb1REdERaAzBPzYCXy
+
+Ludwig van Beethoven — Symphonies Nos. 5 & 6
+https://open.spotify.com/album/0AjpwBLKFqlDeoUdfG4TPs
+
+Vansire — Angel Youth
+https://open.spotify.com/album/3Zqe5icElI6gNEM9v3UpXN
+
+Vansire — Reflections and Reveries
+https://open.spotify.com/album/39CdMCVQimQVahNIU6Semz
+
+Men I Trust — Oncle Jazz
+https://open.spotify.com/album/4W4gNYa4tt3t8V6FmONWEK
+
+Men I Trust — Untourable Album
+https://open.spotify.com/album/7FkJxlcljM6Ix0pC2JSNOE
+
+Coldplay — Parachutes
+https://open.spotify.com/album/6ZG5lRT77aJ3btmArcykra
+
+Coldplay — Mylo Xyloto
+https://open.spotify.com/album/2R7iJz5uaHjLEVnMkloO18
+
+Frank Sinatra — Come Fly With Me
+https://open.spotify.com/album/66v9QmjAj0Wwhh2OpbU4BE
+
+Frank Sinatra — In the Wee Small Hours
+https://open.spotify.com/album/3GmwKB1tgPZgXeRJZSm9WX
+
+Gorillaz — Demon Days
+https://open.spotify.com/album/0bUTHlWbkSQysoM3VsWldT
+
+Gorillaz — The Now Now
+https://open.spotify.com/album/2S5icSqd4OrTBCX87XchIS
+
+Destroy Lonely — If Looks Could Kill
+https://open.spotify.com/album/2Sl8X3Uu2N4B2pVa9y5U29
+
+Destroy Lonely — LOVE LASTS FOREVER
+https://open.spotify.com/album/58IBgtbmRfMrGBbnMrDq2A
+
+Lil Uzi Vert — Lil Uzi Vert vs. the World
+https://open.spotify.com/album/7mgdTKTCdfnLoa1HXHvLYM
+
+Lil Uzi Vert — Eternal Atake
+https://open.spotify.com/album/7IyoGB8J31fvQDwGtHAq9m
+
+Playboi Carti — Whole Lotta Red
+https://open.spotify.com/album/2QRedhP5RmKJiJ1i8VgDGR
+
+Playboi Carti — MUSIC
+https://open.spotify.com/album/0fSfkmx0tdPqFYkJuNX74a
+
+Photo book
+The gallery shows uncropped images. CSS frames the smaller prints and thumbnails with responsive crops. The Coldplay photo from Tampa, the Vansire waterside portrait and both Lil Uzi Vert photos have been converted from PNG to WebP. Creative Commons images and any adaptations remain under the licenses linked below.
+
+Ludwig van Beethoven — Beethoven.jpg
+Joseph Karl Stieler — Public domain
+https://commons.wikimedia.org/wiki/File:Beethoven.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Vansire — Vansire artist photograph
+Spirit Goth Records (artist page, photographer unspecified)
+https://spiritgoth.com/pages/vansire
+
+Vansire — Waterside portrait
+Vansire (band biography, photographer unspecified)
+https://www.vansiretheband.com/about
+
+Men I Trust — Men I Trust @ El Rey 04 11 2019 (48498295431).jpg
+Justin Higuchi — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Men_I_Trust_@_El_Rey_04_11_2019_(48498295431).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Coldplay — ColdplayManch030623 (9 of 118) (52950653350).jpg
+Raph_PH — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:ColdplayManch030623_(9_of_118)_(52950653350).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Coldplay — Coldplay MOTS World Tour Press Release Photo 1.png
+Stevie Rae Gibbs — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Coldplay_MOTS_World_Tour_Press_Release_Photo_1.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Coldplay — ColdplayWembley160822 (55 of 81) (52290037572).jpg
+Raph_PH — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:ColdplayWembley160822_(55_of_81)_(52290037572).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Frank Sinatra — Frank Sinatra by Gottlieb c1947.jpg
+William P. Gottlieb — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_by_Gottlieb_c1947.jpg
+
+Frank Sinatra — Frank Sinatra in 1957.jpg
+Macfadden Publications — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_in_1957.jpg
+
+Gorillaz — Gorillaz @ Barclays Center, Brooklyn, 10-13-2018.2.jpg
+philadelphia_live — CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_@_Barclays_Center,_Brooklyn,_10-13-2018.2.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Gorillaz — Gorillaz 2022 2.jpg
+ManoSolo13241324 — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_2022_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Gorillaz — Gorillaz at Oslo Spektrum.jpg
+Matija Puzar — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_at_Oslo_Spektrum.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Gorillaz — Damon Albarn with Gorillaz at Oslo Spektrum.jpg
+Matija Puzar — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Damon_Albarn_with_Gorillaz_at_Oslo_Spektrum.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Destroy Lonely — Destroy Lonely, Clout Festival 2024 05.jpg
+Wojciech Pędzich — CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Destroy_Lonely,_Clout_Festival_2024_05.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+Lil Uzi Vert — Lil Uzi Vert Day N Night Festival.png
+Frank Morales — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Lil_Uzi_Vert_Day_N_Night_Festival.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Playboi Carti — Playboi Carti at Phoenix Theatre in 2017 10.jpg
+The Come Up Show — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Playboi_Carti_at_Phoenix_Theatre_in_2017_10.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Men I Trust — Men I Trust @ The Belasco 10 16 2021 (51783506906).jpg
+Justin Higuchi — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Men_I_Trust_%40_The_Belasco_10_16_2021_(51783506906).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Coldplay — Coldplay - December 2008.jpg
+Karl Axon — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Coldplay_-_December_2008.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Frank Sinatra — Frank Sinatra in 1962.jpg
+CBS Television — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_in_1962.jpg
+
+Frank Sinatra — Frank Sinatra with lady fans in Pasadena (1943-08-11 AP photo).jpg
+John T. Burns / Associated Press — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_with_lady_fans_in_Pasadena_(1943-08-11_AP_photo).jpg
+
+Frank Sinatra — Frank Sinatra and the Tommy Dorsey Orchestra in Ship Ahoy (1942 publicity photo).jpg
+MGM — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_and_the_Tommy_Dorsey_Orchestra_in_Ship_Ahoy_(1942_publicity_photo).jpg
+
+Gorillaz — Gorillaz.jpg
+wonker — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Gorillaz.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Destroy Lonely — Destroy Lonely, Clout Festival 2024 03.jpg
+Wojciech Pędzich — CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Destroy_Lonely%2C_Clout_Festival_2024_03.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+Lil Uzi Vert — Lil Uzi Vert 2018.png
+ICEBOX — CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Lil_Uzi_Vert_2018.png
+https://creativecommons.org/licenses/by/3.0/
+
+Playboi Carti — Playboi Carti Finland II.jpg
+35 Durant 35 — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Playboi_Carti_Finland_II.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
 
 Geist
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
