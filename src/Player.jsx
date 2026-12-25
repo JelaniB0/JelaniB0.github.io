@@ -1,310 +1,353 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { tracks, elisePeaks } from './tracks'
-import { SongTitle } from './Rotation'
+import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import Icon from './Icon'
+import { tracks, clock } from './tracks'
 
-// Only a user gesture starts a session. A missing recording leaves the current
-// track alone, so the transport always names the audio that is actually loaded.
-export function usePlayer(chapter) {
+export const Listening = createContext(null)
+export const useListening = () => useContext(Listening)
+
+// One media element stays mounted through track, scroll, and case study changes.
+// Gain is applied downstream of the original MP3, only after a listening gesture.
+export function usePlayer(chapter, jump) {
   const audio = useRef(null)
+  const mixer = useRef(null)
+  const volume = useRef(0.64)
+  const [level, setLevel] = useState(volume.current)
+  const [muted, setMuted] = useState(false)
   const [current, setCurrent] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [follow, setFollow] = useState(true)
-  const [error, setError] = useState('')
-  const [local, setLocal] = useState({})
-  const library = useRef({})
-  const mounted = useRef(false)
-  const [volume, setVolume] = useState(0.6)
-  const [muted, mute] = useState(false)
   const [repeat, setRepeat] = useState(false)
-  const requested = useRef(false)
-  const timer = useRef()
-  const src = local[current]?.url || tracks[current].src
-  const hasAudio = (i) => Boolean(local[i] || tracks[i].src)
+  const [error, setError] = useState('')
+  const state = useRef({ index: 0, want: false, position: tracks.map(() => 0), sequence: 0 })
+  const pending = useRef()
+  const transition = useRef()
+
+  function mix(i, fade = false) {
+    const el = audio.current
+    const graph = mixer.current
+    if (!graph) {
+      el.volume = volume.current
+      return
+    }
+    const { ctx, gain } = graph
+    const correction = Math.max(-11, Math.min(12, -17 - tracks[i].lufs))
+    const target = volume.current * Math.pow(10, correction / 20)
+    const now = ctx.currentTime
+    gain.gain.cancelScheduledValues(now)
+    gain.gain.setValueAtTime(fade ? 0 : gain.gain.value, now)
+    gain.gain.linearRampToValueAtTime(target, now + (fade ? 0.23 : 0.04))
+  }
+  function enable() {
+    if (!mixer.current && window.AudioContext) {
+      try {
+        const ctx = new AudioContext()
+        const gain = ctx.createGain()
+        const limiter = ctx.createDynamicsCompressor()
+        limiter.threshold.value = -3
+        limiter.knee.value = 3
+        limiter.ratio.value = 16
+        limiter.attack.value = 0.003
+        limiter.release.value = 0.18
+        gain.connect(limiter).connect(ctx.destination)
+        ctx.createMediaElementSource(audio.current).connect(gain)
+        mixer.current = { ctx, gain }
+        audio.current.volume = 1
+      } catch {
+        /* Native media playback is the fallback. */
+      }
+    }
+    const ctx = mixer.current?.ctx
+    if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {})
+  }
+  function fail() {
+    state.current.want = false
+    setPlaying(false)
+    setError('Playback stopped. Press play to retry.')
+  }
+  function cue(index, play, at) {
+    clearTimeout(pending.current)
+    clearTimeout(transition.current)
+    const s = state.current
+    const el = audio.current
+    const change = s.index !== index
+    const id = ++s.sequence
+    const wasPlaying = !el.paused
+    s.want = play
+    setError('')
+    if (play) enable()
+    function load() {
+      if (id !== s.sequence) return
+      if (change) {
+        s.position[s.index] = el.ended ? 0 : el.currentTime
+        s.index = index
+        el.src = tracks[index].src
+        setCurrent(index)
+      } else if (el.error) el.load()
+      if (change || at !== undefined) {
+        const seek = at ?? s.position[index]
+        el.currentTime = seek > tracks[index].duration - 0.2 ? 0 : seek
+      }
+      mix(index, change)
+      if (play) {
+        el.play().catch((e) => {
+          if (e.name !== 'AbortError' && s.sequence === id) fail()
+        })
+      } else {
+        el.pause()
+        setPlaying(false)
+      }
+    }
+    if (change && wasPlaying && play && mixer.current) {
+      const { ctx, gain } = mixer.current
+      const t = ctx.currentTime
+      gain.gain.cancelScheduledValues(t)
+      gain.gain.setValueAtTime(gain.gain.value, t)
+      gain.gain.linearRampToValueAtTime(0, t + 0.095)
+      transition.current = setTimeout(load, 100)
+    } else load()
+  }
+  function toggle(index = state.current.index) {
+    cue(index, index !== state.current.index || !state.current.want)
+  }
+  function navigate(i, action = 'open') {
+    const index = (i + tracks.length) % tracks.length
+    if (action === 'play') cue(index, true)
+    else if (follow) cue(index, state.current.want)
+    jump(index)
+  }
+  function advance(direction) {
+    const i = (state.current.index + direction + tracks.length) % tracks.length
+    cue(i, state.current.want, 0)
+    if (follow) jump(i)
+  }
+  function adjust(value) {
+    volume.current = value
+    setLevel(value)
+    setMuted(false)
+    mix(state.current.index)
+  }
   useEffect(() => {
-    mounted.current = true
+    const el = audio.current
+    el.src = tracks[0].src
     return () => {
-      mounted.current = false
-      clearTimeout(timer.current)
-      for (const x of Object.values(library.current)) URL.revokeObjectURL(x.url)
+      clearTimeout(pending.current)
+      clearTimeout(transition.current)
+      el.pause()
+      mixer.current?.ctx.close()
     }
   }, [])
   useEffect(() => {
-    audio.current.volume = volume
-  }, [volume])
-  function failed(message) {
-    requested.current = false
-    setError(message)
-    setPlaying(false)
-  }
-  function start() {
-    const el = audio.current
-    requested.current = true
-    setError('')
-    const attempt = el.play()
-    attempt?.catch((err) => {
-      if (mounted.current && err.name !== 'AbortError' && requested.current)
-        failed(
-          err.name === 'NotAllowedError'
-            ? 'Press play to continue.'
-            : 'Cannot play this file. Try an MP3.',
-        )
-    })
-  }
-  useEffect(() => {
-    const el = audio.current
-    el.src = src
-    setError('')
-    if (requested.current) start()
-  }, [src])
-  function toggle(i = current) {
-    clearTimeout(timer.current)
-    if (!hasAudio(i)) return
-    const el = audio.current
-    if (i !== current) {
-      requested.current = true
-      setCurrent(i)
-    } else if (!el.paused) {
-      requested.current = false
-      el.pause()
-    } else {
-      if (el.error) el.load()
-      start()
-    }
-  }
-  function attach(i, file) {
-    if (
-      file &&
-      (!file.size ||
-        (!file.type.startsWith('audio/') && !/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i.test(file.name)))
-    ) {
-      setError('Choose a valid audio file.')
-      return
-    }
-    const next = { ...library.current }
-    if (next[i]) {
-      URL.revokeObjectURL(next[i].url)
-      delete next[i]
-    }
-    if (file) next[i] = { url: URL.createObjectURL(file), name: file.name, file }
-    library.current = next
-    setLocal(next)
-    if (i === current || (chapter === i && follow)) {
-      requested.current = false
-      audio.current.pause()
-      setCurrent(file ? i : 0)
-    }
-  }
-  // Ignore intermediate sections passed during a long smooth navigation.
-  useEffect(() => {
-    clearTimeout(timer.current)
-    if (follow && hasAudio(chapter)) timer.current = setTimeout(() => setCurrent(chapter), 300)
-    return () => clearTimeout(timer.current)
+    clearTimeout(pending.current)
+    if (follow)
+      pending.current = setTimeout(() => {
+        if (chapter !== state.current.index) cue(chapter, state.current.want)
+      }, 220)
+    return () => clearTimeout(pending.current)
   }, [chapter, follow])
-  function toggleFollow() {
-    setFollow(!follow)
-  }
-  const other = tracks.map((t, i) => i).filter(hasAudio)
-  function advance(direction) {
-    const i = other[(other.indexOf(current) + direction + other.length) % other.length]
-    setCurrent(i)
-  }
+
   return {
     audio,
     current,
     playing,
-    error,
     follow,
-    toggleFollow,
-    attach,
-    local,
-    hasAudio,
-    toggle,
-    volume,
-    setVolume,
-    muted,
-    mute,
+    setFollow,
     repeat,
     setRepeat,
+    level,
+    adjust,
+    muted,
+    mute: () => {
+      if (!level) adjust(0.64)
+      else setMuted(!muted)
+    },
+    toggle,
+    cue,
     advance,
-    hasOther: other.length > 1,
+    navigate,
+    error,
     events: {
       onPlay: () => {
-        requested.current = true
+        state.current.want = true
         setPlaying(true)
       },
       onPause: () => {
-        setPlaying(false)
-        if (audio.current?.paused) requested.current = false
+        if (audio.current?.paused && !audio.current.ended) {
+          state.current.want = false
+          setPlaying(false)
+        }
       },
+      onPlaying: () => mix(state.current.index),
       onEnded: () => {
-        requested.current = false
-        setPlaying(false)
+        const i = state.current.index
+        if (i === tracks.length - 1) {
+          state.current.want = false
+          setPlaying(false)
+          return
+        }
+        // An automatic track change never pulls someone out of an article.
+        cue(i + 1, true, 0)
       },
-      onError: () => failed('Cannot load this track. Try a different file.'),
+      onError: fail,
     },
   }
 }
 
-function clock(s) {
-  return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
-}
-function Scrubber({ audio, file }) {
-  const [time, setTime] = useState(0)
-  const [length, setLength] = useState(file ? 0 : 56.157)
-  const [peaks, setPeaks] = useState(file ? null : elisePeaks)
+export function useTime(player, index) {
+  const [point, setPoint] = useState({ index, seconds: 0 })
   useEffect(() => {
-    let stale = false
-    if (!file || file.size > 32000000 || !window.AudioContext) return
-    async function read() {
-      const context = new AudioContext({ sampleRate: 16000 })
-      try {
-        const raw = await context.decodeAudioData(await file.arrayBuffer())
-        const x = raw.getChannelData(0)
-        const rms = Array.from({ length: 186 }, (_, i) => {
-          let v = 0
-          for (let j = Math.floor((i * x.length) / 186); j < ((i + 1) * x.length) / 186; j += 5)
-            v += x[j] * x[j]
-          return Math.sqrt(v)
-        })
-        const peak = Math.max(0.001, ...rms)
-        if (!stale) setPeaks(rms.map((v) => Math.round(100 * Math.pow(v / peak, 0.67))))
-      } finally {
-        context.close()
-      }
-    }
-    read().catch(() => {}) // Fall back to an ordinary seek bar if decoding is unavailable.
-    return () => {
-      stale = true
-    }
-  }, [file])
-  useEffect(() => {
-    const el = audio.current
-    function update() {
-      setTime(el.currentTime || 0)
-    }
-    function duration() {
-      if (Number.isFinite(el.duration)) setLength(el.duration)
-    }
+    if (index !== player.current) return
+    const el = player.audio.current
+    const update = () => setPoint({ index, seconds: el.currentTime })
+    update()
     el.addEventListener('timeupdate', update)
-    el.addEventListener('durationchange', duration)
-    el.addEventListener('loadedmetadata', duration)
+    el.addEventListener('seeked', update)
     return () => {
       el.removeEventListener('timeupdate', update)
-      el.removeEventListener('durationchange', duration)
-      el.removeEventListener('loadedmetadata', duration)
+      el.removeEventListener('seeked', update)
     }
-  }, [audio])
-  const fill = (length ? time / length : 0) * 100 + '%'
+  }, [index, player.current, player.audio])
+  return index === player.current && point.index === index ? point.seconds : 0
+}
+
+export function Waveform({ track, fill = 0, small = false }) {
+  const id = useId()
+  const count = small ? 34 : track.peaks.length
+  const bars = React.useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const level = track.peaks[Math.floor((i * track.peaks.length) / count)]
+        const h = Math.max(3, level * 0.94)
+        return 'M' + (i * 4 + 2) + ' ' + (50 - h / 2) + 'v' + h
+      }).join(''),
+    [count, track],
+  )
+  return (
+    <svg
+      className="wave"
+      aria-hidden="true"
+      viewBox={'0 0 ' + count * 4 + ' 100'}
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2={count * 4}>
+          <stop stopColor="var(--orange)" offset={fill + '%'} />
+          <stop stopColor="currentColor" offset={fill + '%'} />
+        </linearGradient>
+      </defs>
+      <path
+        d={bars}
+        stroke={'url(#' + id + ')'}
+        strokeWidth={small ? 2 : 2.5}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function Scrubber({ index, markers = false }) {
+  const { player } = useListening()
+  const track = tracks[index]
+  const seconds = useTime(player, index)
+  const percent = Math.min((seconds / track.duration) * 100, 100)
   return (
     <div className="timeline">
-      <span>{clock(time)}</span>
-      <div className="scrubber" style={{ '--progress': fill }}>
-        {peaks ? (
-          <svg aria-hidden="true" viewBox="0 0 744 100" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="wave-progress" gradientUnits="userSpaceOnUse" x1="0" x2="744">
-                <stop stopColor="var(--orange)" offset={fill} />
-                <stop stopColor="#96958e" offset={fill} />
-              </linearGradient>
-            </defs>
-            <g stroke="url(#wave-progress)" strokeWidth="2.4" strokeLinecap="round">
-              {peaks.map((p, i) => (
-                <path
-                  key={i}
-                  d={
-                    'M' +
-                    (i * 4 + 2) +
-                    ' ' +
-                    (50 - Math.max(2, p * 0.47)) +
-                    'v' +
-                    Math.max(4, p * 0.94)
-                  }
-                />
-              ))}
-            </g>
-          </svg>
-        ) : (
-          <div className="flat-track" />
-        )}
+      <span>{clock(seconds)}</span>
+      <div className="scrubber" style={{ '--progress': percent + '%' }}>
+        <Waveform track={track} fill={percent} />
+        {markers &&
+          track.cues
+            .slice(1)
+            .map((t) => (
+              <i key={t} className="point" style={{ left: (t / track.duration) * 100 + '%' }} />
+            ))}
         <input
-          aria-label="Seek"
+          aria-label={'Seek in ' + track.title}
           type="range"
-          min={0}
-          max={length || 1}
+          min="0"
           step="0.1"
-          value={time}
-          disabled={!length}
-          aria-valuetext={clock(time) + ' of ' + clock(length)}
+          max={track.duration}
+          value={seconds}
+          aria-valuetext={clock(seconds) + ' of ' + clock(track.duration)}
           onChange={(e) => {
-            const next = Number(e.target.value)
-            audio.current.currentTime = next
-            setTime(next)
+            const time = Number(e.target.value)
+            if (player.current === index) player.audio.current.currentTime = time
+            else player.cue(index, player.playing, time)
           }}
         />
       </div>
-      <span>{length ? clock(length) : '–:––'}</span>
+      <span>{clock(track.duration)}</span>
     </div>
   )
 }
 
-export default function Player({ player, openQueue }) {
-  const { audio, playing, current, volume, muted, local } = player
+export function Sync() {
+  const { player } = useListening()
+  return (
+    <button
+      className="sync"
+      role="switch"
+      aria-checked={player.follow}
+      title="Change tracks when you scroll to a new section"
+      onClick={() => player.setFollow(!player.follow)}
+    >
+      <span className="switch" />
+      Follow scroll
+    </button>
+  )
+}
+
+export default function Player() {
+  const { player, openQueue } = useListening()
+  const { playing, current, level, muted } = player
   const track = tracks[current]
   return (
     <aside className="player" aria-label="Audio player">
-      <audio ref={audio} preload="metadata" muted={muted} loop={player.repeat} {...player.events} />
+      <audio
+        ref={player.audio}
+        preload="none"
+        muted={muted}
+        loop={player.repeat}
+        {...player.events}
+      />
       <div className="player-inner wrap">
         <button
           className="current-song"
-          onClick={openQueue}
-          aria-label={'Tracklist. Current track is ' + track.title + ' by ' + track.name}
+          onClick={() => player.navigate(current)}
+          aria-label={'Go to ' + track.label + ' — ' + track.title + ' by ' + track.name}
         >
-          <img src={track.cover} alt="" width="52" height="52" />
-          <SongTitle track={track} />
+          <img src={track.cover} alt="" width="50" height="50" />
+          <span className="song-title">
+            <strong>{track.title}</strong>
+            <span>{track.name}</span>
+          </span>
         </button>
         <div className="transport">
-          {player.hasOther && (
-            <button aria-label="Previous audio track" onClick={() => player.advance(-1)}>
-              <Icon name="left" size={18} />
-            </button>
-          )}
+          <button aria-label="Previous track" onClick={() => player.advance(-1)}>
+            <Icon name="prev" size={20} />
+          </button>
           <button
             className="play"
             aria-label={(playing ? 'Pause ' : 'Play ') + track.title}
-            title={(playing ? 'Pause ' : 'Play ') + track.title}
             onClick={() => player.toggle()}
           >
             <Icon name={playing ? 'pause' : 'play'} size={20} />
           </button>
-          {player.hasOther && (
-            <button aria-label="Next audio track" onClick={() => player.advance(1)}>
-              <Icon name="right" size={18} />
-            </button>
-          )}
+          <button aria-label="Next track" onClick={() => player.advance(1)}>
+            <Icon name="next" size={20} />
+          </button>
         </div>
-        <Scrubber
-          key={local[current]?.url || track.slug}
-          audio={audio}
-          file={local[current]?.file}
-        />
+        <Scrubber index={current} />
         <div className="listening">
           <button
             aria-pressed={player.repeat}
-            title="Repeat"
-            aria-label="Repeat"
+            title="Repeat track"
+            aria-label="Repeat track"
             onClick={() => player.setRepeat(!player.repeat)}
           >
             <Icon name="repeat" size={18} />
           </button>
-          <button
-            aria-label={muted || !volume ? 'Unmute' : 'Mute'}
-            onClick={() => {
-              if (!volume) player.setVolume(0.6)
-              player.mute(volume ? !muted : false)
-            }}
-          >
-            <Icon name={muted || !volume ? 'muted' : 'speaker'} size={20} />
+          <button aria-label={muted || !level ? 'Unmute' : 'Mute'} onClick={player.mute}>
+            <Icon name={muted || !level ? 'muted' : 'speaker'} size={20} />
           </button>
           <input
             aria-label="Volume"
@@ -312,12 +355,9 @@ export default function Player({ player, openQueue }) {
             step=".01"
             min="0"
             max="1"
-            value={muted ? 0 : volume}
-            style={{ '--progress': (muted ? 0 : volume * 100) + '%' }}
-            onChange={(e) => {
-              player.setVolume(+e.target.value)
-              player.mute(false)
-            }}
+            value={muted ? 0 : level}
+            style={{ '--progress': (muted ? 0 : level * 100) + '%' }}
+            onChange={(e) => player.adjust(+e.target.value)}
           />
         </div>
         <button
@@ -326,7 +366,7 @@ export default function Player({ player, openQueue }) {
           aria-label="Open tracklist"
           onClick={openQueue}
         >
-          <Icon name="list" size={20} />
+          <Icon name="list" size={21} />
           <span>Tracklist</span>
         </button>
         {player.error && (

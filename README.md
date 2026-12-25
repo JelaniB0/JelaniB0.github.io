@@ -1,26 +1,34 @@
 # Jelani Beaugris | On rotation
 
-This is the React and Vite source for [jelanib0.github.io](https://jelanib0.github.io/). Install Node 22.12 or newer, run `npm ci` and start the local site with `npm run dev`. Use `npm run build` and `npm run preview` to check the production version.
+[The live portfolio](https://jelanib0.github.io/) is a nine-track record. Each track opens part of the portfolio, and each section has a song, cover and seekable waveform.
+
+## Run the site
+
+Use Node 22.12 or newer. Run `npm ci` and `npm run dev` for development. To test the production build, run `npm run build` followed by `npm run preview`.
+
+## Listen and browse
+
+- Select a section title to read, or its cover to start the song. **Play portfolio** starts the opening track. The page loads silently.
+- With **Follow scroll** on, a new section cues its song once scrolling settles. Pausing keeps the site silent as you scroll. Switch it off in the tracklist to keep listening independently of the page.
+- Use the player to seek, skip, pause or reopen the tracklist. Click the sleeve to flip it or the vinyl to play. A swipe or left and right arrow keys on the sleeve move between sections.
+- Timecodes beside papers, projects, jobs and documents start playback at the corresponding markers on each waveform. Opening an article leaves the player mounted.
 
 ## Edit the portfolio
 
-- The introduction lives in `src/Cover.jsx`. The record sleeve in `src/Record.jsx` uses the original photo in `websiteimg.png`. Navigation, biography and education are in `src/main.jsx`.
-- Research, publications, projects, roles, courses, contacts and the list of downloads live in `src/content.js`. Use a unique URL-safe id per case study. Direct links such as `/#routing` work on GitHub Pages.
-- Interactive studies live in `src/Study.jsx`. The routing chart follows Table 2 of the report with the 30-question warm-up.
-- Put only approved PDFs in `public/documents`. Keep the legacy résumé link in sync with the public résumé. Leave the publisher PDF, transcripts and other private records outside this repository.
-- Keep the page description, canonical URL, structured data and share image in sync with the introduction.
+- `src/Cover.jsx` and `src/Record.jsx` create the sleeve using `websiteimg.png`. The layout, biography, education and scroll tracking are in `src/main.jsx`.
+- Edit `src/content.js` for research, projects, roles, courses, contact information and document links. Each case study needs a unique URL-safe ID. Direct links such as `/#routing` work on GitHub Pages.
+- The interactive studies are in `src/Study.jsx`. The routing chart uses the 30-question warm-up in Table 2 of the report.
+- Put only reviewed public documents in `public/documents`. Keep the legacy résumé link in sync with the current résumé. Keep the publisher PDF, transcript and other private records outside this repository.
+- Update the description, structured data and `public/preview.png` when changing the introduction.
 
-## Music
+## Recordings
 
-`src/tracks.js` pairs nine sections with nine songs. Each URL links to the individual song in the Apple Music catalog, which is also the source of the record artwork. The Beethoven cover and outbound link refer to the Lang Lang recording. The in-page player uses a separate piano rendering of the opening theme of Beethoven’s **Für Elise**, WoO 59, from [Ludwig Nohl’s public-domain 1867 edition, pages 28–29](https://commons.wikimedia.org/wiki/File:IMSLP103834-PMLP14377-F%C3%BCr_Elise,_Beethoven-WoO.059,_1867.pdf). This excerpt uses the printed repeats, ending at the reprise of the opening theme. The individual piano notes are from [Lawrence Fritts and the University of Iowa Electronic Music Studios](https://theremin.music.uiowa.edu/MIS.html). The waveform is measured from this rendering.
+`src/tracks.js` lists each section, artist, sleeve color, artwork and catalog link. `src/recordings.json` follows the same order. Each entry gives the filename under `public/audio` without its extension, duration in seconds, integrated loudness in LUFS, 240 waveform samples and cue times in seconds. Recalculate these values and check the cue order when replacing a recording. Each waveform uses evenly spaced RMS measurements of the decoded mono signal, scaled to the track’s loudest window.
 
-- **Tracklist → Local files** lets a listener attach a recording to a specific song for the current tab. Object URLs stay on the device. Reloading clears the files. Raw audio is never uploaded.
-- Press play to start. With **Follow scroll** enabled, a section with a recording cues that track after the scroll settles. Sections with external links keep the current recording playing. Disabling the switch keeps the transport independent of the scroll position.
-- Use the arrows or swipe to browse sleeves. Click the cover to flip it, the exposed vinyl to play or open the linked song, or the waveform to seek. The bottom bar always identifies the loaded audio.
-- Keep private recordings out of `public/`. Vite copies this directory to the public build. Only add public audio files cleared for web distribution.
+`src/Rotation.jsx` renders the index, section players, record shelf and cues. `src/Player.jsx` controls a shared audio element. It remembers positions during a visit, softens transitions and balances loudness in browsers with Web Audio. The original MP3s are unchanged. Everything in `public/` is publicly accessible. Album art and catalog credits are in `public/credits.txt`.
 
-## Publishing
+## Publish
 
-The editable source is on `portfolio-on-record`. The public Pages branch is `master` and serves static files from the repository root. Build on the source branch. Copy the reviewed contents of `dist/` into a clean worktree of the latest `master`, keeping existing legacy links intact. Update `jelaniresume.pdf` from the reviewed résumé. Check the staged paths before pushing. After publication, verify the home page, case studies, artwork, player and PDFs at the live domain.
+The editable React and Vite project is on `main`. GitHub Pages serves the root of `master`. Build from `main`, review `dist/` and copy its contents into a clean worktree of the latest `master`. Keep legacy URLs and `.nojekyll` intact. Review the staged files, push the static build and verify the player, deep links, artwork and downloads on the live site.
 
-The optional manual Actions workflow is for a future switch to Pages via GitHub Actions. It builds the source branch and uploads only `dist/`. It has no automatic push trigger.
+The optional manual Actions workflow builds the selected branch and uploads only `dist/`. It has no automatic push trigger.

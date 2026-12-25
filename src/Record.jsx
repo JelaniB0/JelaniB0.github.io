@@ -76,16 +76,15 @@ function Vinyl({ track, index, player }) {
   const label = useRef()
   const isLoaded = player.current === index
   const playing = isLoaded && player.playing
-  const playable = player.hasAudio(index)
   // Keep the paper label synchronized with the transport at 33 1/3 rpm.
   React.useEffect(() => {
     if (!isLoaded) return
     const el = player.audio.current
+    const disc = label.current
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let frame
     const paint = () => {
-      label.current.style.transform =
-        'rotate(' + (motion.matches ? 18 : 18 + el.currentTime * 200) + 'deg)'
+      disc.style.transform = 'rotate(' + (motion.matches ? 18 : 18 + el.currentTime * 200) + 'deg)'
     }
     function advance() {
       paint()
@@ -104,9 +103,7 @@ function Vinyl({ track, index, player }) {
       motion.removeEventListener('change', update)
     }
   }, [isLoaded, playing, player.audio])
-  const action = playable
-    ? (playing ? 'Pause ' : 'Play ') + track.title
-    : 'Open ' + track.title + ' in Apple Music'
+  const action = (playing ? 'Pause ' : 'Play ') + track.title
   return (
     <div className={'vinyl' + (playing ? ' spinning' : '')}>
       <span className="grooves" aria-hidden="true" />
@@ -119,27 +116,15 @@ function Vinyl({ track, index, player }) {
           33⅓
         </span>
       </span>
-      {playable ? (
-        <button
-          className="groove-control"
-          aria-label={action}
-          title={action}
-          onClick={() => player.toggle(index)}
-        >
-          <Icon name={playing ? 'pause' : 'play'} size={26} />
-        </button>
-      ) : (
-        <a
-          className="groove-control"
-          aria-label={action}
-          title={action}
-          href={track.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Icon name="arrow" size={28} />
-        </a>
-      )}
+
+      <button
+        className="groove-control"
+        aria-label={action}
+        title={action}
+        onClick={() => player.toggle(index)}
+      >
+        <Icon name={playing ? 'pause' : 'play'} size={26} />
+      </button>
     </div>
   )
 }
@@ -225,32 +210,10 @@ export function Record({ index, browse, player }) {
           </span>
         </button>
       </div>
-      <div className="record-caption" aria-live="polite">
-        <button aria-label="Previous record" onClick={() => step(-1)}>
-          <Icon name="left" size={21} />
-        </button>
-        {home && !flipped ? (
-          <button className="flip" onClick={() => flip(true)}>
-            <Icon name="flip" size={16} />
-            Flip sleeve
-          </button>
-        ) : (
-          <a
-            className="featured-link"
-            href={track.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={track.title + ' by ' + track.name + ' on Apple Music'}
-          >
-            <strong>{track.title}</strong>
-            <span>{track.name}</span>
-            <Icon name="arrow" size={16} />
-          </a>
-        )}
-        <button aria-label="Next record" onClick={() => step(1)}>
-          <Icon name="right" size={21} />
-        </button>
-      </div>
+      <button type="button" className="flip" onClick={() => flip(!flipped)}>
+        <Icon name="flip" size={15} />
+        {flipped ? 'Front cover' : 'Flip sleeve'}
+      </button>
     </div>
   )
 }

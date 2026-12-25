@@ -24,6 +24,15 @@ const icons = {
 }
 export default function Icon({ name, size = 18 }) {
   const attrs = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true }
+  if (name === 'prev' || name === 'next')
+    return (
+      <svg {...attrs} fill="currentColor">
+        <path
+          transform={name === 'prev' ? 'translate(24 0) scale(-1 1)' : undefined}
+          d="M4 5.2a.8.8 0 0 1 1.2-.7l11.1 6.8a.8.8 0 0 1 0 1.4L5.2 19.5a.8.8 0 0 1-1.2-.7ZM18 5h2.5v14H18z"
+        />
+      </svg>
+    )
   if (name === 'play' || name === 'pause')
     return (
       <svg {...attrs} fill="currentColor">

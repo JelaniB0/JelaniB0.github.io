@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import './styles.css'
 import Cover from './Cover'
-import Rotation, { Tracklist } from './Rotation'
+import Rotation, { Tracklist, TrackIndex, ChapterAudio, Cue } from './Rotation'
 import { tracks } from './tracks'
-import { Mark, Record } from './Record'
-import Player, { usePlayer } from './Player'
+import { Mark } from './Record'
+import Player, { usePlayer, Listening, useListening } from './Player'
 import { workTitles } from './content'
 import Icon from './Icon'
 import Study from './Study'
@@ -23,7 +23,6 @@ import {
 } from './content'
 import gallery from '../secondiwebimg.jpg'
 
-const sections = ['Research', 'Projects', 'Experience', 'About', 'Music', 'Documents']
 const clock = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',
@@ -36,8 +35,9 @@ function HomeLink() {
     return () => clearInterval(timer)
   }, [])
   return (
-    <a href="#home" className="logo" aria-label={'Home. New Jersey, ' + time}>
+    <a className="logo" href="#home" aria-label="Jelani Beaugris home">
       <Mark />
+      <strong>On rotation</strong>
       <span>
         New Jersey <time>{time}</time>
       </span>
@@ -56,64 +56,42 @@ function Socials() {
     </div>
   )
 }
-function Header({ current }) {
-  const [open, toggle] = useState(false)
-  const menu = useRef()
-  useEffect(() => {
-    if (!open) return
-    document.querySelector('#nav a').focus()
-    function dismiss(e) {
-      if (!e.target.closest('.mast-inner')) toggle(false)
-    }
-    document.addEventListener('pointerdown', dismiss)
-    document.addEventListener('focusin', dismiss)
-    return () => {
-      document.removeEventListener('pointerdown', dismiss)
-      document.removeEventListener('focusin', dismiss)
-    }
-  }, [open])
+
+function Header() {
+  const { chapter, openQueue, player } = useListening()
   return (
-    <header className="mast">
-      <div
-        className="mast-inner"
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            toggle(false)
-            menu.current.focus()
-          }
-        }}
-        onClick={(e) => {
-          if (e.target.closest('a')) toggle(false)
-        }}
-      >
-        <div className="wrap bar">
-          <HomeLink />
-          <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
-            {sections.map((s) => (
-              <a
-                key={s}
-                aria-current={current === s.toLowerCase() ? 'location' : undefined}
-                href={'#' + s.toLowerCase()}
+    <header className={'mast' + (chapter ? ' in-track' : '')}>
+      <div className="bar wrap">
+        <HomeLink />
+        {chapter > 0 && (
+          <nav className="strip" aria-label="Jump to a track">
+            {tracks.map((t) => (
+              <button
+                key={t.section}
+                title={t.number + ' · ' + t.label + ' / ' + t.title}
+                aria-label={t.label + ' — ' + t.title}
+                aria-current={t.index === chapter ? 'location' : undefined}
+                onClick={() => player.navigate(t.index)}
               >
-                {s}
-              </a>
+                <img src={t.cover} width="30" height="30" alt="" />
+              </button>
             ))}
           </nav>
-          <div className="tools">
-            <a className="contact" href="#contact">
-              Contact <Icon name="arrow" size={16} />
-            </a>
-            <button
-              className="burger"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-controls="nav"
-              aria-expanded={open}
-              ref={menu}
-              onClick={() => toggle(!open)}
-            >
-              <Icon name={open ? 'close' : 'menu'} size={24} />
-            </button>
-          </div>
+        )}
+        <div className="tools">
+          <button className="top-list" aria-haspopup="dialog" onClick={openQueue}>
+            <Icon name="list" size={17} />
+            Tracklist
+          </button>
+          <a className="external" href={github}>
+            GitHub <Icon name="arrow" size={15} />
+          </a>
+          <a className="external" href={linkedin}>
+            LinkedIn <Icon name="arrow" size={15} />
+          </a>
+          <a className="contact" href="#contact">
+            Contact <Icon name="down" size={16} />
+          </a>
         </div>
       </div>
     </header>
@@ -123,20 +101,11 @@ function Heading({ children, id }) {
   const track = tracks.find((t) => t.section === id)
   return (
     <div className="section-head">
-      <h2 className="heading">{children}</h2>
-      <a
-        className="pairing"
-        href={track.url}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={track.title + ' by ' + track.name + ' on Apple Music'}
-      >
-        <img loading="lazy" width="32" height="32" src={track.cover} alt="" />
-        <span>
-          {track.title} · {track.name}
-        </span>
-        <Icon name="arrow" size={14} />
-      </a>
+      <div className="chapter-label">
+        <span>{track.number}</span>
+        <h2>{children}</h2>
+      </div>
+      <ChapterAudio index={track.index} />
     </div>
   )
 }
@@ -145,19 +114,22 @@ function Work({ items, id, children }) {
     <section id={id} className="block work">
       <Heading id={id}>{children}</Heading>
       <div className="work-list">
-        {items.map((item) => (
-          <a className="entry" key={item.id} href={'#' + item.id}>
-            <div>
-              <span>{item.type}</span>
-              <h3>{workTitles[item.id]}</h3>
-              <p>
-                {item.id === 'stance'
-                  ? 'How views on four firearm policies differ across Reddit, Bluesky and Truth Social.'
-                  : item.summary}
-              </p>
-            </div>
-            <Icon name="arrow" size={21} />
-          </a>
+        {items.map((item, i) => (
+          <div className="cut" key={item.id}>
+            <Cue section={id} position={i} label={workTitles[item.id]} />
+            <a className="entry" href={'#' + item.id}>
+              <div>
+                <span>{item.type}</span>
+                <h3>{workTitles[item.id]}</h3>
+                <p>
+                  {item.id === 'stance'
+                    ? 'How views on four firearm policies differ across Reddit, Bluesky and Truth Social.'
+                    : item.summary}
+                </p>
+              </div>
+              <Icon name="arrow" size={21} />
+            </a>
+          </div>
         ))}
       </div>
     </section>
@@ -167,10 +139,13 @@ function Experience() {
   return (
     <section id="experience" className="block">
       <Heading id="experience">Experience</Heading>
-      {roles.map(([org, role, date, place, text, tools]) => (
+      {roles.map(([org, role, date, place, text, tools], i) => (
         <article className="role" key={org}>
           <div>
-            <h3>{org}</h3>
+            <div className="role-title">
+              <h3>{org}</h3>
+              <Cue section="experience" position={i} label={org} />
+            </div>
             <div className="date">
               {date} · {place}
             </div>
@@ -239,8 +214,8 @@ function About() {
         <Heading id="about">About me</Heading>
         <div>
           <p>
-            I studied computer science at Rutgers University in New Brunswick, New Jersey. At
-            Georgetown, I worked on how to tell whether people support or oppose a policy from what
+            I graduated from Rutgers University in New Brunswick with a degree in computer science.
+            At Georgetown, I studied how to tell whether people support or oppose a policy from what
             they write online.
           </p>
           <p>
@@ -273,7 +248,7 @@ function About() {
           </p>
           <p>
             <a className="ink-link rotation" href="#music">
-              On rotation ↓
+              Record shelf ↓
             </a>
           </p>
         </div>
@@ -286,9 +261,9 @@ function Documents() {
   return (
     <section id="documents" className="block">
       <Heading id="documents">Documents</Heading>
-      {files.map((doc) => (
+      {files.map((doc, i) => (
         <article className="file" key={doc.file}>
-          <Icon name="file" size={30} />
+          <Cue section="documents" position={i} label={doc.name} />
           <div>
             <div className="eyebrow">
               {doc.type} · PDF · {doc.date}
@@ -336,7 +311,7 @@ function useChapter() {
     function update() {
       raf = 0
       const line =
-        header.offsetHeight + (innerHeight - player.offsetHeight - header.offsetHeight) * 0.42
+        header.offsetHeight + (innerHeight - player.offsetHeight - header.offsetHeight) * 0.36
       const i = sections.findLastIndex((s) => s.getBoundingClientRect().top <= line)
       setChapter(
         window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4
@@ -363,28 +338,19 @@ function useChapter() {
 }
 
 function App() {
-  const chapter = useChapter()
-  const [selection, select] = useState(null)
-  const [queue, showQueue] = useState(false)
-  const featured = selection?.chapter === chapter ? selection.index : chapter
-  const player = usePlayer(chapter)
-  const anchor = tracks[chapter].section
-  useEffect(() => {
-    select((value) => (value?.chapter === chapter ? value : null))
-  }, [chapter])
-  function browse(index) {
-    select({ index, chapter })
-  }
-  function selectFromList(index) {
-    if (matchMedia('(max-width: 850px)').matches) {
-      document.getElementById('home').scrollIntoView({ behavior: 'instant' })
-      select({ index, chapter: 0 })
-      return
-    }
-    browse(index)
-  }
   const [hash, setHash] = useState(location.hash)
+  const [queue, showQueue] = useState(false)
   const study = [...research, ...projects].find((s) => '#' + s.id === hash)
+  const visible = useChapter()
+  const chapter = study ? (research.includes(study) ? 1 : 2) : visible
+
+  function jump(index) {
+    const id = tracks[index].section
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id)
+    setHash('#' + id)
+    document.getElementById(id).scrollIntoView({ behavior: 'instant' })
+  }
+  const player = usePlayer(chapter, jump)
   useEffect(() => {
     const change = () => {
       showQueue(false)
@@ -395,17 +361,17 @@ function App() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   return (
-    <>
+    <Listening.Provider value={{ chapter, player, openQueue: () => showQueue(true) }}>
       <a href="#home" className="skip">
         Skip to content
       </a>
-      <Header current={['education', 'beyond'].includes(anchor) ? 'about' : anchor} />
-      <main id="home" className="wrap layout">
+      <Header />
+      <main className="album-layout" id="home">
         <Cover />
-        <aside aria-label="Featured record" className="stage">
-          <Record index={featured} browse={browse} player={player} />
-        </aside>
         <div className="notes">
+          <section className="side-one" aria-label="Portfolio overview">
+            <TrackIndex />
+          </section>
           <Work id="research" items={research}>
             Research
           </Work>
@@ -414,20 +380,13 @@ function App() {
           </Work>
           <Experience />
           <About />
-          <Rotation Heading={Heading} player={player} featured={featured} browse={selectFromList} />
+          <Rotation Heading={Heading} />
           <Documents />
         </div>
       </main>
       <Footer />
-      <Player player={player} openQueue={() => showQueue(true)} />
-      {queue && (
-        <Tracklist
-          close={() => showQueue(false)}
-          player={player}
-          featured={featured}
-          browse={selectFromList}
-        />
-      )}
+      <Player />
+      {queue && <Tracklist close={() => showQueue(false)} />}
       {study && (
         <Study
           key={study.id}
@@ -444,14 +403,14 @@ function App() {
             const trigger = document.querySelector('.entry[href="#' + study.id + '"]')
             trigger.focus({ preventScroll: true })
             if (
-              trigger.getBoundingClientRect().top > innerHeight ||
+              trigger.getBoundingClientRect().bottom > innerHeight - 96 ||
               trigger.getBoundingClientRect().top < 80
             )
               trigger.scrollIntoView({ block: 'center' })
           }}
         />
       )}
-    </>
+    </Listening.Provider>
   )
 }
 createRoot(document.getElementById('root')).render(<App />)

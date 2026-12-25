@@ -1,19 +1,20 @@
-// Only the Beethoven excerpt is bundled. Each external URL opens the corresponding song page.
+import recordings from './recordings.json'
+
 export const tracks = [
   {
     section: 'home',
-    label: 'Home',
+    paper: '#ebe9e1',
+    label: 'Intro',
     name: 'Ludwig van Beethoven',
     title: 'Für Elise',
     album: 'Beethoven 2020 – Keyboard Works 2',
     year: '2019',
     slug: 'beethoven-2020',
     url: 'https://music.apple.com/us/album/f%C3%BCr-elise-bagatelle-in-a-minor-woo-59/1484954456?i=1484954465',
-    credit: 'Lang Lang',
-    src: './audio/fur-elise.mp3',
   },
   {
     section: 'research',
+    paper: '#e4e7e5',
     label: 'Research',
     name: 'Vansire',
     title: 'Metamodernity',
@@ -24,6 +25,7 @@ export const tracks = [
   },
   {
     section: 'projects',
+    paper: '#e3e6d7',
     label: 'Projects',
     name: 'Men I Trust',
     title: 'Seven',
@@ -34,6 +36,7 @@ export const tracks = [
   },
   {
     section: 'experience',
+    paper: '#eee3ce',
     label: 'Experience',
     name: 'Coldplay',
     title: 'Viva La Vida',
@@ -44,6 +47,7 @@ export const tracks = [
   },
   {
     section: 'about',
+    paper: '#ebe0d7',
     label: 'About',
     name: 'Frank Sinatra',
     title: 'My Way',
@@ -54,6 +58,7 @@ export const tracks = [
   },
   {
     section: 'education',
+    paper: '#dce8ed',
     label: 'Education',
     name: 'Gorillaz',
     title: 'On Melancholy Hill',
@@ -64,6 +69,7 @@ export const tracks = [
   },
   {
     section: 'beyond',
+    paper: '#e2e0e2',
     label: 'Off the clock',
     name: 'Destroy Lonely',
     title: 'CRYSTLCSTLES',
@@ -74,7 +80,8 @@ export const tracks = [
   },
   {
     section: 'music',
-    label: 'Music',
+    paper: '#e6e4ef',
+    label: 'Record shelf',
     name: 'Lil Uzi Vert',
     title: 'Feelings Mutual',
     album: 'Luv Is Rage 2',
@@ -84,6 +91,7 @@ export const tracks = [
   },
   {
     section: 'documents',
+    paper: '#e5e4e0',
     label: 'Documents',
     name: 'Playboi Carti',
     title: 'Fell in Luv',
@@ -95,21 +103,15 @@ export const tracks = [
   },
 ].map((track, index) => ({
   ...track,
+  ...recordings[index],
+  src: './audio/' + recordings[index].file + '.mp3',
+  index,
   cover: './sleeves/' + track.slug + '.jpg',
   number: String(index + 1).padStart(2, '0'),
 }))
 
-// RMS envelope measured from the public-domain score render in public/audio.
-export const elisePeaks = [
-  63, 70, 75, 75, 77, 72, 47, 54, 77, 73, 49, 65, 77, 78, 53, 81, 79, 81, 73, 72, 73, 63, 52, 68,
-  75, 49, 50, 65, 71, 51, 37, 58, 67, 73, 78, 74, 75, 62, 49, 68, 78, 57, 56, 74, 83, 57, 66, 84,
-  82, 77, 70, 74, 70, 44, 64, 73, 65, 41, 66, 62, 70, 43, 68, 65, 78, 55, 79, 79, 73, 58, 75, 79,
-  52, 55, 76, 75, 67, 100, 49, 70, 57, 55, 60, 60, 65, 63, 62, 75, 75, 76, 76, 73, 48, 53, 76, 74,
-  50, 62, 78, 78, 53, 80, 77, 84, 72, 73, 72, 65, 50, 67, 76, 51, 48, 65, 72, 57, 53, 64, 80, 62,
-  62, 83, 79, 63, 61, 78, 75, 45, 62, 78, 69, 91, 81, 56, 66, 58, 59, 58, 59, 70, 59, 61, 76, 79,
-  74, 75, 69, 43, 63, 74, 71, 47, 72, 79, 71, 59, 82, 86, 71, 77, 72, 75, 50, 55, 75, 68, 43, 53,
-  62, 58, 63, 42, 32, 24, 20, 16, 14, 12, 11, 10, 10, 9, 7, 4, 1, 0,
-]
-
-export const scoreUrl =
-  'https://upload.wikimedia.org/wikipedia/commons/7/7c/IMSLP103834-PMLP14377-F%C3%BCr_Elise,_Beethoven-WoO.059,_1867.pdf'
+export function clock(seconds) {
+  const s = Math.max(0, Math.floor(seconds || 0))
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
+}
+export const total = tracks.reduce((acc, t) => acc + t.duration, 0)

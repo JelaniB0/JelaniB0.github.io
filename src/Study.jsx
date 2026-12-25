@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { paper, results, research, projects, workTitles } from './content'
 import Icon from './Icon'
+import { ChapterAudio, Cue } from './Rotation'
 
 function PolicyChart() {
   const [metric, set] = useState(1)
@@ -239,7 +240,15 @@ export default function Study({ item, close, change, player }) {
             <Icon name="close" />
           </button>
         </div>
-        <div className="eyebrow">{item.type}</div>
+        <ChapterAudio index={collection === research ? 1 : 2} detail />
+        <div className="study-cue">
+          <div className="eyebrow">{item.type}</div>
+          <Cue
+            section={collection === research ? 'research' : 'projects'}
+            position={index}
+            label={workTitles[item.id]}
+          />
+        </div>
         <h2 tabIndex="-1" id="study-title">
           {item.title}
         </h2>
