@@ -1125,14 +1125,14 @@ code {
   color: var(--red);
   font: 14px/1.4 var(--mono);
 }
-.beyond img {
+.beyond > img {
   width: min(100%, 400px);
   aspect-ratio: 1.08;
   object-fit: cover;
   filter: grayscale(1);
   transition: filter 0.45s;
 }
-.beyond img:hover {
+.beyond > img:hover {
   filter: none;
 }
 .file {

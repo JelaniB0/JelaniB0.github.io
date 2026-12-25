@@ -13,6 +13,16 @@ Use Node 22.12 or newer. Run `npm ci` and `npm run dev` for development. To test
 - Use the player to seek, skip, pause or reopen the tracklist. Click the sleeve to flip it or the vinyl to play. A swipe or left and right arrow keys on the sleeve move between sections.
 - Timecodes beside papers, projects, jobs and documents start playback at the corresponding markers on each waveform. Opening an article leaves the player mounted.
 
+## Photo book and motion
+
+Hover over a track or focus it with the keyboard to see its artist beside the vinyl. In each section, select the printed photo to open it at full size. Small screens show photos directly below the section heading. The record shelf switches between album covers and portraits.
+
+**Photo book** opens the gallery. Use the arrow keys, swipe, or select a thumbnail to browse the 15 images. Browsing leaves playback alone. Use the song button to listen and Escape to return to the page.
+
+The images live in `public/artists/`. The photo captions, focus points, source links and print colors are in `src/photos.js`. The first entry for each track is its lead image. Credits and licenses are listed in `public/credits.txt`.
+
+`src/Grooves.jsx` draws the lines behind the sleeve. A Web Audio analyser supplies the bass and midrange levels during playback. The tonearm follows the current playback position, including after a seek. Reduced-motion settings leave the print static and disable the moving tonearm, record rotation and entrance animations.
+
 ## Edit the portfolio
 
 - `src/Cover.jsx` and `src/Record.jsx` create the sleeve using `websiteimg.png`. The layout, biography, education and scroll tracking are in `src/main.jsx`.

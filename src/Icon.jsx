@@ -1,5 +1,7 @@
 import React from 'react'
 const icons = {
+  expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  film: 'M3 3h18v18H3zM7 3v18m10-18v18M3 8h4m10 0h4M3 16h4m10 0h4M3 12h18',
   flip: 'M20 9a8.5 8.5 0 1 0 .2 5M20 3v6h-6',
   list: 'M3 5h18M3 12h11M3 19h8M18 12v8l5-4z',
   speaker: 'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14',

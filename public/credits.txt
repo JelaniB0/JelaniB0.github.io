@@ -30,6 +30,81 @@ https://music.apple.com/us/album/feelings-mutual/1274598012?i=1274598328
 Playboi Carti — Fell in Luv
 https://music.apple.com/us/album/fell-in-luv-feat-bryson-tiller/1381553184?i=1381553481
 
+Photo book
+The gallery shows uncropped images. CSS frames the smaller prints and thumbnails with responsive crops. The Tampa Coldplay and Lil Uzi Vert images have been converted from PNG to WebP. Creative Commons images and any adaptations remain under the licenses linked below.
+
+Ludwig van Beethoven — Beethoven.jpg
+Joseph Karl Stieler — Public domain
+https://commons.wikimedia.org/wiki/File:Beethoven.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Vansire — Vansire artist photograph
+Spirit Goth Records (artist page, photographer unspecified)
+https://spiritgoth.com/pages/vansire
+
+Men I Trust — Men I Trust @ El Rey 04 11 2019 (48498295431).jpg
+Justin Higuchi — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Men_I_Trust_@_El_Rey_04_11_2019_(48498295431).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Coldplay — ColdplayManch030623 (9 of 118) (52950653350).jpg
+Raph_PH — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:ColdplayManch030623_(9_of_118)_(52950653350).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Coldplay — Coldplay MOTS World Tour Press Release Photo 1.png
+Stevie Rae Gibbs — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Coldplay_MOTS_World_Tour_Press_Release_Photo_1.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Coldplay — ColdplayWembley160822 (55 of 81) (52290037572).jpg
+Raph_PH — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:ColdplayWembley160822_(55_of_81)_(52290037572).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Frank Sinatra — Frank Sinatra by Gottlieb c1947.jpg
+William P. Gottlieb — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_by_Gottlieb_c1947.jpg
+
+Frank Sinatra — Frank Sinatra in 1957.jpg
+Macfadden Publications — Public domain
+https://commons.wikimedia.org/wiki/File:Frank_Sinatra_in_1957.jpg
+
+Gorillaz — Gorillaz @ Barclays Center, Brooklyn, 10-13-2018.2.jpg
+philadelphia_live — CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_@_Barclays_Center,_Brooklyn,_10-13-2018.2.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Gorillaz — Gorillaz 2022 2.jpg
+ManoSolo13241324 — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_2022_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Gorillaz — Gorillaz at Oslo Spektrum.jpg
+Matija Puzar — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Gorillaz_at_Oslo_Spektrum.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Gorillaz — Damon Albarn with Gorillaz at Oslo Spektrum.jpg
+Matija Puzar — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Damon_Albarn_with_Gorillaz_at_Oslo_Spektrum.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Destroy Lonely — Destroy Lonely, Clout Festival 2024 05.jpg
+Wojciech Pędzich — CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Destroy_Lonely,_Clout_Festival_2024_05.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+Lil Uzi Vert — Lil Uzi Vert Day N Night Festival.png
+Frank Morales — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Lil_Uzi_Vert_Day_N_Night_Festival.png
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Playboi Carti — Playboi Carti at Phoenix Theatre in 2017 10.jpg
+The Come Up Show — CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Playboi_Carti_at_Phoenix_Theatre_in_2017_10.jpg
+https://creativecommons.org/licenses/by/2.0/
+
 Geist
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 

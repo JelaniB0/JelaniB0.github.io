@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import './styles.css'
+import './sessions.css'
+import PhotoBook, { PhotoStrip } from './PhotoBook'
 import Cover from './Cover'
 import Rotation, { Tracklist, TrackIndex, ChapterAudio, Cue } from './Rotation'
 import { tracks } from './tracks'
@@ -22,6 +24,13 @@ import {
   skills,
 } from './content'
 import gallery from '../secondiwebimg.jpg'
+
+const compactScreen = matchMedia('(max-width: 760px)')
+const subscribeScreen = (callback) => {
+  compactScreen.addEventListener('change', callback)
+  return () => compactScreen.removeEventListener('change', callback)
+}
+const readScreen = () => compactScreen.matches
 
 const clock = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
@@ -98,6 +107,7 @@ function Header() {
   )
 }
 function Heading({ children, id }) {
+  const { compact } = useListening()
   const track = tracks.find((t) => t.section === id)
   return (
     <div className="section-head">
@@ -105,6 +115,7 @@ function Heading({ children, id }) {
         <span>{track.number}</span>
         <h2>{children}</h2>
       </div>
+      {compact && <PhotoStrip index={track.index} />}
       <ChapterAudio index={track.index} />
     </div>
   )
@@ -338,11 +349,34 @@ function useChapter() {
 }
 
 function App() {
+  const compact = useSyncExternalStore(subscribeScreen, readScreen)
   const [hash, setHash] = useState(location.hash)
   const [queue, showQueue] = useState(false)
+  const [book, openBook] = useState(null)
+  const [preview, setPreview] = useState(null)
   const study = [...research, ...projects].find((s) => '#' + s.id === hash)
   const visible = useChapter()
   const chapter = study ? (research.includes(study) ? 1 : 2) : visible
+
+  useEffect(() => {
+    // Never hold back content. An observer only decorates headings as they arrive.
+    if (!('IntersectionObserver' in window)) return
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('in-view')
+          seen.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    document.querySelectorAll('.section-head').forEach((node) => seen.observe(node))
+    return () => seen.disconnect()
+  }, [])
+  useEffect(() => {
+    if (chapter !== 0) setPreview(null)
+  }, [chapter])
 
   function jump(index) {
     const id = tracks[index].section
@@ -354,6 +388,7 @@ function App() {
   useEffect(() => {
     const change = () => {
       showQueue(false)
+      openBook(null)
       setHash(location.hash)
     }
     window.addEventListener('hashchange', change)
@@ -361,16 +396,18 @@ function App() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   return (
-    <Listening.Provider value={{ chapter, player, openQueue: () => showQueue(true) }}>
+    <Listening.Provider
+      value={{ chapter, player, compact, openQueue: () => showQueue(true), openBook }}
+    >
       <a href="#home" className="skip">
         Skip to content
       </a>
       <Header />
       <main className="album-layout" id="home">
-        <Cover />
+        <Cover preview={chapter === 0 ? preview : null} />
         <div className="notes">
           <section className="side-one" aria-label="Portfolio overview">
-            <TrackIndex />
+            <TrackIndex preview={compact ? undefined : setPreview} />
           </section>
           <Work id="research" items={research}>
             Research
@@ -386,6 +423,7 @@ function App() {
       </main>
       <Footer />
       <Player />
+      {book !== null && <PhotoBook initial={book} close={() => openBook(null)} />}
       {queue && <Tracklist close={() => showQueue(false)} />}
       {study && (
         <Study

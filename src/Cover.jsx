@@ -5,16 +5,23 @@ import { Record } from './Record'
 import { useListening } from './Player'
 import { tracks } from './tracks'
 
-export default function Cover() {
-  const { chapter, player, openQueue } = useListening()
+export default function Cover({ preview }) {
+  const { chapter: section, player, openQueue, compact } = useListening()
+  // The mobile sleeve stays at the top of the page as the intro.
+  const chapter = compact ? 0 : section
   const record = tracks[chapter]
   const intro = chapter === 0
   const active = player.playing && player.current === chapter
   return (
     <aside className="stage" style={{ '--deck': record.paper }} aria-label="Album sleeve">
       <div className="deck">
-        <Record index={chapter} player={player} browse={player.navigate} />
-        <div className="album-title">
+        <Record
+          index={chapter}
+          player={player}
+          browse={player.navigate}
+          preview={compact ? null : preview}
+        />
+        <div className="album-title" key={record.section}>
           <h1 className={intro ? undefined : 'visually-hidden'}>Jelani Beaugris</h1>
           {intro ? (
             <p>Software engineer &amp; AI researcher</p>
@@ -33,7 +40,7 @@ export default function Cover() {
         </div>
         <div className="deck-actions">
           <button className="btn listen" onClick={() => player.toggle(chapter)}>
-            <Icon name={active ? 'pause' : 'play'} size={17} />
+            <Icon key={active ? 'pause' : 'play'} name={active ? 'pause' : 'play'} size={17} />
             {active ? 'Pause' : intro ? 'Play portfolio' : 'Play track'}
           </button>
           {intro ? (

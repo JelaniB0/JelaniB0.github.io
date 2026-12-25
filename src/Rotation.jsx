@@ -1,6 +1,8 @@
 import React, { useRef, useEffect } from 'react'
 import { tracks, clock, total } from './tracks'
 import Icon from './Icon'
+import { BookLink, Photo } from './PhotoBook'
+import { leadPhoto } from './photos'
 import { useListening, Sync, Waveform, useTime, Scrubber } from './Player'
 
 function IndexPlay({ track, close }) {
@@ -26,13 +28,22 @@ function IndexPlay({ track, close }) {
   )
 }
 
-function IndexRow({ track, close }) {
+function IndexRow({ track, close, preview }) {
   const { player, chapter } = useListening()
   const loaded = track.index === player.current
   const active = loaded && player.playing
   const seconds = useTime(player, track.index)
   return (
-    <li className={loaded ? 'selected' : ''}>
+    <li
+      className={loaded ? 'selected' : ''}
+      style={{ '--row': track.index }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') preview?.(track.index)
+      }}
+      onFocus={(e) => {
+        if (e.target.matches(':focus-visible')) preview?.(track.index, true)
+      }}
+    >
       <span aria-hidden="true" className="song-id">
         {active ? (
           <span className="equalizer">
@@ -71,7 +82,15 @@ function IndexRow({ track, close }) {
   )
 }
 
-export function TrackIndex({ close }) {
+export function TrackIndex({ close, preview }) {
+  const hover = useRef()
+  useEffect(() => () => clearTimeout(hover.current), [])
+  function peek(i, instant = false) {
+    if (!preview) return
+    clearTimeout(hover.current)
+    if (i === null || instant) preview(i)
+    else hover.current = setTimeout(() => preview(i), 145)
+  }
   return (
     <nav className="album-index" aria-label="Portfolio tracklist">
       <div className="index-heading">
@@ -85,14 +104,25 @@ export function TrackIndex({ close }) {
           </button>
         )}
       </div>
-      <ol className="songs">
+      <ol
+        className="songs"
+        onPointerLeave={() => peek(null)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) peek(null)
+        }}
+      >
         {tracks.map((track) => (
-          <IndexRow key={track.section} track={track} close={close} />
+          <IndexRow
+            key={track.section}
+            track={track}
+            close={close}
+            preview={preview ? peek : undefined}
+          />
         ))}
       </ol>
       <div className="index-footer">
         <Sync />
-        <span>Choose a section or play its song.</span>
+        {close ? <span>Choose a section or play its song.</span> : <BookLink />}
       </div>
     </nav>
   )
@@ -188,27 +218,54 @@ export function ChapterAudio({ index, detail = false }) {
 }
 
 export default function Rotation({ Heading }) {
-  const { player } = useListening()
+  const { player, openBook } = useListening()
+  const [photos, setPhotos] = React.useState(false)
   return (
     <section id="music" className="block">
       <Heading id="music">Record shelf</Heading>
       <p>
-        Nine of my favorite artists across indie, rap, classical music and rock. Pick a record to
-        hear it and jump to its section.
+        Nine of my favorite artists across indie, rap, classical music and rock.{' '}
+        {photos
+          ? 'Pick a portrait to open the photo book.'
+          : 'Pick a record to hear it and jump to its section.'}
       </p>
+      <div className="filters shelf-views" role="group" aria-label="Browse the record shelf">
+        <button aria-pressed={!photos} onClick={() => setPhotos(false)}>
+          Album covers
+        </button>
+        <button aria-pressed={photos} onClick={() => setPhotos(true)}>
+          Artist photos
+        </button>
+      </div>
       <div className="crate">
         {tracks.map((t) => {
           const active = player.playing && t.index === player.current
           return (
             <button
               key={t.section}
-              onClick={() => (active ? player.toggle() : player.navigate(t.index, 'play'))}
-              aria-label={active ? 'Pause ' + t.title : 'Play ' + t.title + ' and open ' + t.label}
+              onClick={() =>
+                photos
+                  ? openBook(leadPhoto(t.index).index)
+                  : active
+                    ? player.toggle()
+                    : player.navigate(t.index, 'play')
+              }
+              aria-label={
+                photos
+                  ? 'View ' + t.name + ' in photo book'
+                  : active
+                    ? 'Pause ' + t.title
+                    : 'Play ' + t.title + ' and open ' + t.label
+              }
             >
               <span>
-                <img src={t.cover} alt="" loading="lazy" />
+                {photos ? (
+                  <Photo frame={leadPhoto(t.index)} decorative />
+                ) : (
+                  <img src={t.cover} alt="" loading="lazy" />
+                )}
                 <i>
-                  <Icon name={active ? 'pause' : 'play'} size={22} />
+                  <Icon name={photos ? 'expand' : active ? 'pause' : 'play'} size={22} />
                 </i>
               </span>
               <strong>{t.name}</strong>

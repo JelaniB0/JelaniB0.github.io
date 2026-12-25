@@ -10,6 +10,7 @@ export const useListening = () => useContext(Listening)
 export function usePlayer(chapter, jump) {
   const audio = useRef(null)
   const mixer = useRef(null)
+  const analyser = useRef(null)
   const volume = useRef(0.64)
   const [level, setLevel] = useState(volume.current)
   const [muted, setMuted] = useState(false)
@@ -52,6 +53,16 @@ export function usePlayer(chapter, jump) {
         ctx.createMediaElementSource(audio.current).connect(gain)
         mixer.current = { ctx, gain }
         audio.current.volume = 1
+        // A parallel analysis tap leaves the audible signal path untouched.
+        if (ctx.createAnalyser) {
+          const meter = ctx.createAnalyser()
+          meter.fftSize = 1024
+          meter.smoothingTimeConstant = 0.74
+          meter.minDecibels = -78
+          meter.maxDecibels = -20
+          limiter.connect(meter)
+          analyser.current = meter
+        }
       } catch {
         /* Native media playback is the fallback. */
       }
@@ -147,6 +158,7 @@ export function usePlayer(chapter, jump) {
 
   return {
     audio,
+    analyser,
     current,
     playing,
     follow,
@@ -330,7 +342,7 @@ export default function Player() {
             aria-label={(playing ? 'Pause ' : 'Play ') + track.title}
             onClick={() => player.toggle()}
           >
-            <Icon name={playing ? 'pause' : 'play'} size={20} />
+            <Icon key={playing ? 'pause' : 'play'} name={playing ? 'pause' : 'play'} size={20} />
           </button>
           <button aria-label="Next track" onClick={() => player.advance(1)}>
             <Icon name="next" size={20} />
